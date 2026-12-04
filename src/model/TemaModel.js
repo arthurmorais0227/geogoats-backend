@@ -54,4 +54,18 @@ export default class TemaModel {
         const data = await prisma.tema.findUnique({ where: { id } });
         return data ? new TemaModel(data) : null;
     }
+
+    // Página da matéria (/materias/[slug]): o tema completo, com as seções
+    // em ordem, os conceitos, as fontes e as vídeo aulas ligadas a ele.
+    static async buscarPorSlug(slug) {
+        return prisma.tema.findUnique({
+            where: { slug },
+            include: {
+                secoes: { orderBy: { ordem: 'asc' } },
+                conceitos: { orderBy: { id: 'asc' } },
+                fontes: { orderBy: { id: 'asc' } },
+                videos: { orderBy: { id: 'asc' } },
+            },
+        });
+    }
 }

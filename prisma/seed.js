@@ -28,14 +28,690 @@ function validar(condicao, mensagem) {
   if (!condicao) throw new Error(`Seed inválido: ${mensagem}`);
 }
 
+// ===================================================================
+// CONTEÚDO DAS MATÉRIAS (Tema + Secao + Conceito + Fonte)
+// Imagens do Wikimedia Commons com licença livre. O link usa Special:FilePath,
+// que redireciona para o arquivo já redimensionado (?width=1280).
+// Ao exibir a imagem, mostre sempre o "creditoImagem" (exigência da licença).
+// ===================================================================
+const commons = (arquivo, largura = 1280) =>
+  `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(arquivo)}?width=${largura}`;
+
+const temasConteudo = [
+  // =====================================================================
+  // GEOGRAFIA AGRÁRIA
+  // =====================================================================
+  {
+    slug: 'geografia-agraria',
+    nome: 'Geografia Agrária',
+    area: 'HUMANA',
+    descricao:
+      'Por que tão pouca gente tem tanta terra no Brasil? Das sesmarias ao agronegócio, entenda a estrutura fundiária, a força da agricultura familiar e os conflitos que movem o campo.',
+    resumo:
+      'Como o espaço rural brasileiro é organizado: quem é dono da terra, o que se produz, como se produz e quem trabalha no campo.',
+    introducao:
+      'A Geografia Agrária estuda a organização do espaço rural: a distribuição da terra, as formas de produção, as relações de trabalho e os impactos das atividades agropecuárias. No Brasil, o tema é central porque o país é uma das maiores potências agrícolas do mundo e, ao mesmo tempo, um dos lugares com maior concentração de terras. Entender essa contradição ajuda a explicar desigualdades sociais, conflitos no campo, migrações e boa parte do desmatamento.',
+    urlImagem: commons('LAVOURA DE SOJA QUERÊNCIA - panoramio.jpg'),
+    creditoImagem: 'Lavoura de soja em Querência (MT). Foto: Luis Belo / Wikimedia Commons (CC BY-SA 3.0)',
+    curiosidade:
+      'Segundo o Censo Agropecuário 2017 (IBGE), a agricultura familiar representa cerca de 77% dos estabelecimentos rurais do país, mas ocupa apenas cerca de 23% da área agrícola.',
+    pontosResumo: [
+      'A concentração de terras no Brasil começou com as sesmarias, no período colonial.',
+      'A Lei de Terras (1850) passou a permitir o acesso à terra apenas pela compra.',
+      'Latifúndio é a grande propriedade; minifúndio, a propriedade muito pequena.',
+      'A agricultura familiar responde por grande parte dos alimentos do dia a dia, enquanto o agronegócio domina as exportações.',
+      'A modernização conservadora aumentou a produtividade, mas manteve a concentração de terras e expulsou trabalhadores do campo.',
+      'A disputa pela terra gera conflitos e movimentos sociais, como o MST.',
+    ],
+    palavrasChave: ['estrutura fundiária', 'latifúndio', 'agricultura familiar', 'agronegócio', 'reforma agrária', 'fronteira agrícola'],
+    secoes: [
+      {
+        ordem: 1,
+        titulo: 'Como a concentração de terras começou',
+        conteudo:
+          'A história da terra no Brasil começa com as sesmarias. No período colonial, a Coroa portuguesa doava enormes lotes a poucas pessoas de confiança, com a obrigação de torná-los produtivos. Foi assim que surgiram os grandes latifúndios de cana-de-açúcar e, depois, de café e gado.\n\nEm 1850, a Lei de Terras determinou que as terras públicas (chamadas devolutas) só poderiam ser obtidas por compra. Na prática, a lei fechou o acesso à terra para quem não tinha dinheiro, justamente no momento em que o fim do tráfico de escravizados se aproximava e a imigração europeia começava a crescer.',
+        saibaMais:
+          'Como ex-escravizados, imigrantes pobres e trabalhadores livres não tinham dinheiro para comprar terras, a maioria ficou sem acesso a ela. Por isso muitos historiadores e geógrafos consideram a Lei de Terras um marco da desigualdade fundiária brasileira.',
+      },
+      {
+        ordem: 2,
+        titulo: 'Agronegócio e agricultura familiar',
+        conteudo:
+          'O campo brasileiro tem dois grandes modelos produtivos. O agronegócio é uma cadeia que vai muito além da lavoura: inclui a indústria de máquinas, sementes e fertilizantes, o processamento, o transporte e a exportação. É forte na produção de commodities como soja, milho, carne, café, açúcar e algodão, em grandes propriedades mecanizadas, e tem grande peso na balança comercial do país.\n\nA agricultura familiar é aquela em que a família é dona do negócio e faz a maior parte do trabalho. Ocupa uma parcela bem menor das terras, mas é muito importante na produção de alimentos consumidos internamente, como mandioca, feijão, leite, hortaliças e frutas, além de gerar grande parte dos empregos no campo.',
+        saibaMais:
+          'Os dois modelos não são necessariamente opostos: muitos agricultores familiares também vendem para grandes empresas, e políticas como o Pronaf oferecem crédito específico para eles.',
+      },
+      {
+        ordem: 3,
+        titulo: 'Modernização conservadora e êxodo rural',
+        conteudo:
+          'A partir das décadas de 1960 e 1970, o Brasil passou pela chamada Revolução Verde: o campo recebeu tratores, colheitadeiras, adubos químicos, agrotóxicos e sementes melhoradas. A produtividade aumentou muito, mas a mudança foi chamada de modernização conservadora porque não alterou a concentração de terras.\n\nCom as máquinas substituindo trabalhadores e com a dificuldade dos pequenos produtores em competir, milhões de pessoas deixaram o campo em direção às cidades. Esse êxodo rural foi um dos motores da urbanização acelerada do país. Também se espalharam relações de trabalho temporárias, como a dos boias-frias.',
+      },
+      {
+        ordem: 4,
+        titulo: 'Fronteira agrícola, conflitos e reforma agrária',
+        conteudo:
+          'A fronteira agrícola é a área para onde a agropecuária está se expandindo. Nas últimas décadas, ela avançou sobre o Cerrado (especialmente na região do Matopiba, formada por Maranhão, Tocantins, Piauí e Bahia) e sobre a Amazônia. Esse avanço impulsiona a economia regional, mas também está ligado ao desmatamento, à grilagem (apropriação ilegal de terras públicas com documentos falsos) e a conflitos com indígenas, quilombolas e pequenos posseiros.\n\nA reforma agrária é a redistribuição de terras improdutivas para famílias sem terra, prevista na Constituição de 1988 e conduzida pelo Incra. Movimentos sociais como o MST pressionam pela reforma ocupando terras consideradas improdutivas, e o tema ainda gera grande debate político.',
+        saibaMais:
+          'A Constituição de 1988 determina que a propriedade rural deve cumprir uma função social: ser produtiva, respeitar o meio ambiente e as leis trabalhistas. Terras que não cumprem essa função podem ser desapropriadas para fins de reforma agrária.',
+      },
+    ],
+    conceitos: [
+      { termo: 'Estrutura fundiária', definicao: 'Forma como as terras estão distribuídas entre os proprietários: quantos imóveis existem e de que tamanho.' },
+      { termo: 'Latifúndio', definicao: 'Grande propriedade rural, muitas vezes com parte da terra pouco aproveitada.' },
+      { termo: 'Minifúndio', definicao: 'Propriedade tão pequena que mal sustenta a família que vive nela.' },
+      { termo: 'Agricultura familiar', definicao: 'Produção em que a família é dona do negócio e faz a maior parte do trabalho.' },
+      { termo: 'Agronegócio', definicao: 'Conjunto de atividades ligadas à agropecuária, da produção de insumos à industrialização, transporte e exportação.' },
+      { termo: 'Commodity', definicao: 'Produto básico negociado em grande quantidade no mercado internacional, com preço definido globalmente, como soja e minério.' },
+      { termo: 'Grilagem', definicao: 'Apropriação ilegal de terras públicas por meio de documentos falsificados.' },
+      { termo: 'Reforma agrária', definicao: 'Redistribuição de terras improdutivas para trabalhadores rurais sem terra.' },
+    ],
+    fontes: [
+      { titulo: 'IBGE — Censo Agropecuário 2017', url: 'https://censoagro2017.ibge.gov.br/' },
+      { titulo: 'INCRA — Instituto Nacional de Colonização e Reforma Agrária', url: 'https://www.gov.br/incra/pt-br' },
+      { titulo: 'Conab — estimativa da safra de grãos 2026/27', url: 'https://agenciagov.ebc.com.br/noticias/202611/nova-estimativa-da-conab-para-safra-de-graos-2026-27-e-de-366-1-milhoes-de-toneladas' },
+    ],
+  },
+
+  // =====================================================================
+  // QUESTÕES AMBIENTAIS E BIOMAS
+  // =====================================================================
+  {
+    slug: 'questoes-ambientais-biomas',
+    nome: 'Questões Ambientais e Biomas Brasileiros',
+    area: 'HUMANA',
+    descricao:
+      'Da Amazônia ao Pampa, o Brasil abriga seis biomas únicos e ameaçados. Descubra o que torna cada um especial e como desmatamento, queimadas e mudanças climáticas estão mudando o país.',
+    resumo:
+      'Os seis biomas brasileiros, suas características e ameaças, e os principais problemas ambientais do nosso tempo, como o desmatamento e o aquecimento global.',
+    introducao:
+      'Bioma é um grande conjunto de ecossistemas com clima, vegetação, solo e fauna parecidos. O Brasil tem seis biomas — Amazônia, Cerrado, Mata Atlântica, Caatinga, Pantanal e Pampa — e abriga uma das maiores biodiversidades do planeta. Cada bioma enfrenta ameaças diferentes, quase sempre ligadas à forma como usamos a terra. Entender os biomas é o primeiro passo para entender os grandes problemas ambientais do país e do mundo.',
+    urlImagem: commons('Vegetação do cerrado.jpg'),
+    creditoImagem: 'Vegetação do Cerrado. Foto: Hudson Pontes da Silva / Wikimedia Commons (CC BY-SA 4.0)',
+    curiosidade:
+      'O Cerrado é chamado de "berço das águas": em seu território nascem rios que abastecem oito das doze grandes regiões hidrográficas do Brasil, incluindo as bacias do São Francisco, do Tocantins-Araguaia e do Paraná.',
+    pontosResumo: [
+      'O Brasil tem seis biomas: Amazônia, Cerrado, Mata Atlântica, Caatinga, Pantanal e Pampa.',
+      'A Mata Atlântica foi o bioma mais devastado, porque concentra a maior parte da população.',
+      'O Cerrado é o bioma que mais perde vegetação nativa com a expansão agropecuária.',
+      'A Caatinga é o único bioma exclusivamente brasileiro.',
+      'O aquecimento global é a intensificação do efeito estufa causada principalmente pela queima de combustíveis fósseis e pelo desmatamento.',
+      'O monitoramento por satélite (Prodes e Deter, do Inpe) é essencial para acompanhar e combater o desmatamento.',
+    ],
+    palavrasChave: ['biomas', 'desmatamento', 'biodiversidade', 'efeito estufa', 'aquecimento global', 'sustentabilidade'],
+    secoes: [
+      {
+        ordem: 1,
+        titulo: 'Amazônia e Cerrado: os gigantes sob pressão',
+        conteudo:
+          'A Amazônia é o maior bioma do Brasil, com floresta densa, clima quente e úmido o ano todo e a maior biodiversidade do planeta. A floresta recicla enormes quantidades de água: a umidade que ela libera forma os chamados "rios voadores", que levam chuva para o Centro-Oeste e o Sudeste. Suas principais ameaças são o desmatamento para pastagens, as queimadas, o garimpo ilegal e a grilagem de terras públicas.\n\nO Cerrado é uma savana tropical, com árvores baixas de troncos tortos, casca grossa e raízes muito profundas, adaptadas a uma longa estação seca e a incêndios naturais. É o segundo maior bioma do país e, nas últimas décadas, o que mais perdeu vegetação nativa, principalmente para lavouras de soja e milho e para a pecuária.',
+        saibaMais:
+          'Grande parte do Cerrado está em propriedades privadas, onde a lei permite desmatar uma parcela maior da área do que na Amazônia. Por isso, mesmo o desmatamento legal tem grande impacto no bioma.',
+      },
+      {
+        ordem: 2,
+        titulo: 'Mata Atlântica, Caatinga, Pantanal e Pampa',
+        conteudo:
+          'A Mata Atlântica acompanha o litoral e é onde vive a maior parte dos brasileiros. Por isso foi o bioma mais devastado desde a colonização: restam apenas fragmentos da cobertura original, muitos deles pequenos e isolados.\n\nA Caatinga é o único bioma exclusivamente brasileiro, típico do clima semiárido do Nordeste. Suas plantas têm espinhos, folhas pequenas e perdem as folhas na seca para economizar água. A maior ameaça é a desertificação, agravada pelo desmatamento e pelo uso intensivo do solo.\n\nO Pantanal é a maior planície alagável do mundo: o ciclo de cheias e vazantes controla toda a vida da região. Sofre com incêndios cada vez mais intensos e com a ocupação das cabeceiras dos rios que o alimentam. O Pampa, no sul do Rio Grande do Sul, é formado por campos usados há séculos na criação de gado e vem perdendo área para lavouras e plantações de árvores exóticas.',
+      },
+      {
+        ordem: 3,
+        titulo: 'Efeito estufa e mudanças climáticas',
+        conteudo:
+          'O efeito estufa é um fenômeno natural: gases como o gás carbônico (CO₂), o metano e o vapor-d\'água retêm parte do calor do Sol e mantêm a Terra aquecida. Sem ele, a temperatura média do planeta seria muito abaixo de zero.\n\nO problema é a intensificação desse efeito. Desde a Revolução Industrial, a queima de combustíveis fósseis (carvão, petróleo e gás), o desmatamento e a agropecuária aumentaram muito a concentração desses gases na atmosfera. O resultado é o aquecimento global, que provoca ondas de calor, secas mais longas, chuvas extremas, derretimento de geleiras e elevação do nível do mar.\n\nNo Brasil, a maior parte das emissões vem da mudança no uso da terra — principalmente o desmatamento — e da agropecuária, o que é diferente dos países ricos, onde predomina a queima de combustíveis.',
+        saibaMais:
+          'O Acordo de Paris (2015) estabelece a meta de limitar o aquecimento a bem menos de 2 °C, buscando 1,5 °C, em relação à era pré-industrial. As conferências anuais da ONU sobre o clima são as COPs.',
+      },
+      {
+        ordem: 4,
+        titulo: 'Monitoramento e conservação',
+        conteudo:
+          'O Brasil é referência mundial em monitorar florestas por satélite. O Prodes, do Inpe, calcula a taxa anual oficial de desmatamento, e o Deter emite alertas quase em tempo real para orientar a fiscalização. Redes independentes, como o MapBiomas, também acompanham as mudanças no uso da terra em todos os biomas.\n\nEntre os instrumentos de conservação estão as unidades de conservação (como parques nacionais e reservas extrativistas), as terras indígenas — que estão entre as áreas mais preservadas do país —, o Código Florestal, que exige áreas de preservação permanente e reserva legal nas propriedades, e o Cadastro Ambiental Rural (CAR).',
+      },
+    ],
+    conceitos: [
+      { termo: 'Bioma', definicao: 'Grande conjunto de ecossistemas com clima, vegetação, solo e fauna semelhantes.' },
+      { termo: 'Biodiversidade', definicao: 'Variedade de espécies, genes e ecossistemas de um lugar.' },
+      { termo: 'Efeito estufa', definicao: 'Fenômeno natural em que alguns gases retêm calor na atmosfera e mantêm a Terra aquecida.' },
+      { termo: 'Aquecimento global', definicao: 'Aumento da temperatura média do planeta causado pela intensificação do efeito estufa por atividades humanas.' },
+      { termo: 'Desertificação', definicao: 'Degradação do solo em regiões secas, que se torna improdutivo por causa do clima e do uso inadequado.' },
+      { termo: 'Rios voadores', definicao: 'Correntes de umidade que saem da Amazônia pela atmosfera e levam chuva a outras regiões do Brasil.' },
+      { termo: 'Unidade de conservação', definicao: 'Área protegida por lei para conservar a natureza, como parques nacionais e reservas.' },
+      { termo: 'Desenvolvimento sustentável', definicao: 'Atender às necessidades atuais sem comprometer a capacidade das futuras gerações de atenderem às suas.' },
+    ],
+    fontes: [
+      { titulo: 'Agência Gov — Taxas de desmatamento Prodes 2026', url: 'https://agenciagov.ebc.com.br/noticias/202610/brasil-anuncia-a-maior-queda-de-desmatamento-na-amazonia-e-no-cerrado-desde-1988' },
+      { titulo: 'MapBiomas', url: 'https://brasil.mapbiomas.org/' },
+      { titulo: 'INPE — TerraBrasilis (Prodes e Deter)', url: 'https://terrabrasilis.dpi.inpe.br/' },
+    ],
+  },
+
+  // =====================================================================
+  // URBANIZAÇÃO
+  // =====================================================================
+  {
+    slug: 'urbanizacao',
+    nome: 'Urbanização e Dinâmicas Urbanas',
+    area: 'HUMANA',
+    descricao:
+      'Mais de 8 em cada 10 brasileiros vivem em cidades. Entenda como elas cresceram tão rápido e por que enchentes, ilhas de calor e desigualdade entre bairros fazem parte do dia a dia urbano.',
+    resumo:
+      'Como as cidades brasileiras cresceram, como elas se organizam em rede e por que enfrentam problemas como segregação, enchentes e ilhas de calor.',
+    introducao:
+      'Urbanização é o aumento da proporção da população que vive em cidades em relação à população total. No Brasil, esse processo foi muito rápido: em cerca de meio século, o país deixou de ser majoritariamente rural e se tornou um dos mais urbanizados do mundo. Como as cidades cresceram mais depressa do que a oferta de moradia, transporte e saneamento, surgiram problemas que fazem parte da vida de milhões de pessoas — e que são tema frequente no ENEM.',
+    urlImagem: commons('Sao Paulo Brazil Skyline Aerial, December 2024.jpg'),
+    creditoImagem: 'Vista aérea de São Paulo. Foto: Spicypepper999 / Wikimedia Commons (CC0)',
+    curiosidade:
+      'Segundo os censos do IBGE, em 1950 cerca de 36% dos brasileiros viviam em áreas urbanas. Em 2010, essa proporção já passava de 84% — uma transformação que levou séculos em muitos países europeus.',
+    pontosResumo: [
+      'Urbanização é o aumento da proporção de pessoas vivendo nas cidades.',
+      'No Brasil, ela foi rápida e impulsionada pela industrialização e pelo êxodo rural.',
+      'As cidades formam uma rede urbana hierarquizada, liderada pelas metrópoles.',
+      'Conurbação é a junção das manchas urbanas de cidades vizinhas.',
+      'A segregação socioespacial separa grupos sociais no espaço da cidade conforme a renda.',
+      'Impermeabilização do solo e falta de vegetação causam enchentes e ilhas de calor.',
+    ],
+    palavrasChave: ['urbanização', 'metrópole', 'conurbação', 'rede urbana', 'segregação socioespacial', 'ilha de calor'],
+    secoes: [
+      {
+        ordem: 1,
+        titulo: 'Como o Brasil se urbanizou',
+        conteudo:
+          'A urbanização brasileira ganhou força a partir da década de 1950, com a industrialização concentrada principalmente no Sudeste. As fábricas e os serviços atraíam trabalhadores, enquanto a mecanização e a concentração de terras expulsavam a população do campo (êxodo rural). Milhões de pessoas migraram, sobretudo do Nordeste para São Paulo e Rio de Janeiro.\n\nComo esse crescimento foi muito rápido e pouco planejado, a oferta de moradia, saneamento e transporte não acompanhou a chegada de novos moradores. Muitas famílias ocuparam áreas distantes, sem infraestrutura, ou áreas de risco, como encostas e margens de rios, dando origem às periferias e às favelas.',
+        saibaMais:
+          'Crescimento urbano e urbanização não são a mesma coisa. Crescimento urbano é a cidade aumentar de tamanho ou de população. Urbanização é a proporção de pessoas na cidade aumentar em relação ao campo.',
+      },
+      {
+        ordem: 2,
+        titulo: 'Rede urbana, metrópoles e conurbação',
+        conteudo:
+          'As cidades não existem isoladas: elas formam uma rede urbana, conectada por fluxos de pessoas, mercadorias, serviços, capitais e informações. Essa rede é hierarquizada. No topo estão as metrópoles, como São Paulo, Rio de Janeiro e Brasília, que influenciam o país inteiro. Abaixo vêm as capitais regionais, os centros sub-regionais e as cidades locais.\n\nQuando as metrópoles crescem, elas se integram aos municípios vizinhos, formando regiões metropolitanas, onde milhares de pessoas fazem diariamente o trajeto entre a cidade onde moram e a cidade onde trabalham (migração pendular). Muitas vezes as manchas urbanas de cidades vizinhas se encontram, e já não se percebe onde termina uma e começa a outra: é a conurbação.',
+        saibaMais:
+          'Megalópole é a junção de duas ou mais metrópoles e suas áreas de influência. O eixo Rio–São Paulo, ligado pelo Vale do Paraíba, é frequentemente apontado como uma megalópole em formação.',
+      },
+      {
+        ordem: 3,
+        titulo: 'Segregação socioespacial e direito à cidade',
+        conteudo:
+          'A segregação socioespacial é a separação dos grupos sociais no espaço da cidade conforme a renda. Bairros ricos concentram infraestrutura, empregos, áreas verdes e serviços, enquanto periferias e favelas recebem menos investimento público e ficam longe dos empregos, o que obriga seus moradores a gastar horas no transporte.\n\nO preço da terra é um dos motores desse processo: quanto mais infraestrutura um bairro tem, mais caro ele fica, e a população de menor renda é empurrada para áreas mais distantes ou precárias. Um fenômeno ligado a isso é a gentrificação, quando uma área popular se valoriza e os antigos moradores acabam saindo.\n\nO Estatuto da Cidade (2001) e o plano diretor de cada município são os principais instrumentos para planejar o uso do solo e garantir que a cidade cumpra sua função social.',
+      },
+      {
+        ordem: 4,
+        titulo: 'Problemas ambientais urbanos',
+        conteudo:
+          'Asfalto e concreto impedem que a água da chuva se infiltre no solo. Com a impermeabilização, a água escoa rapidamente pela superfície, os rios canalizados transbordam e ocorrem as enchentes. A ocupação de várzeas e encostas aumenta o risco de alagamentos e deslizamentos.\n\nAs ilhas de calor são áreas urbanas mais quentes que o entorno, por causa da concentração de construções, asfalto, veículos e da falta de vegetação. Já a inversão térmica, comum no inverno, prende os poluentes perto do solo e piora a qualidade do ar.\n\nSoluções incluem áreas verdes e parques lineares, calçadas e pavimentos permeáveis, piscinões e sistemas de drenagem, transporte público eficiente, saneamento básico e a proibição de ocupação em áreas de risco, acompanhada de moradia digna para quem vive nelas.',
+      },
+    ],
+    conceitos: [
+      { termo: 'Urbanização', definicao: 'Aumento da proporção da população que vive em áreas urbanas em relação à população total.' },
+      { termo: 'Metrópole', definicao: 'Grande cidade que concentra serviços, empregos e influência sobre uma ampla região.' },
+      { termo: 'Região metropolitana', definicao: 'Conjunto de municípios integrados a uma metrópole por fluxos diários de pessoas e serviços.' },
+      { termo: 'Conurbação', definicao: 'Junção física das manchas urbanas de cidades vizinhas, formando uma área contínua.' },
+      { termo: 'Migração pendular', definicao: 'Deslocamento diário entre a cidade onde se mora e a cidade onde se trabalha ou estuda.' },
+      { termo: 'Segregação socioespacial', definicao: 'Separação dos grupos sociais no espaço urbano conforme a renda, com acesso desigual a infraestrutura e serviços.' },
+      { termo: 'Gentrificação', definicao: 'Valorização de uma área popular que leva à saída dos antigos moradores, substituídos por grupos de maior renda.' },
+      { termo: 'Ilha de calor', definicao: 'Área urbana com temperatura mais alta que o entorno por causa de construções, asfalto e pouca vegetação.' },
+    ],
+    fontes: [
+      { titulo: 'IBGE — Panorama do Censo 2022', url: 'https://censo2022.ibge.gov.br/panorama/' },
+      { titulo: 'IBGE — Favelas e Comunidades Urbanas (Censo 2022)', url: 'https://www.ibge.gov.br/geociencias/organizacao-do-territorio/tipologias-do-territorio/15788' },
+      { titulo: 'IBGE / Munic — impactos ambientais nos municípios (Canal Rural)', url: 'https://www.canalrural.com.br/politica/ibge-diz-que-743-dos-municipios-registraram-impactos-ambientais-em-dois-anos/' },
+    ],
+  },
+
+  // =====================================================================
+  // GLOBALIZAÇÃO
+  // =====================================================================
+  {
+    slug: 'globalizacao',
+    nome: 'Globalização e Geografia Econômica',
+    area: 'HUMANA',
+    descricao:
+      'Seu celular foi projetado em um país, montado em outro e vendido no mundo todo. Veja como fluxos de mercadorias, dinheiro e informação conectam o planeta, e quem ganha e quem perde com isso.',
+    resumo:
+      'Como transportes, internet e empresas transnacionais integraram o mundo, como os países se dividem na economia global e o papel dos blocos econômicos.',
+    introducao:
+      'Globalização é o processo de integração econômica, cultural e política entre os países, impulsionado pelos avanços nos transportes e nas telecomunicações. Hoje, mercadorias, dinheiro, informações e pessoas circulam pelo planeta com uma velocidade inédita. Essa integração trouxe novas oportunidades, mas seus benefícios não são distribuídos de forma igual entre países, regiões e grupos sociais — e entender isso é essencial para ler o mundo atual.',
+    urlImagem: commons('Porto de Santos.jpg'),
+    creditoImagem: 'Porto de Santos (SP). Foto: Jorge Andrade / Wikimedia Commons (CC BY 2.0)',
+    curiosidade:
+      'Segundo a UNCTAD, agência da ONU para comércio e desenvolvimento, mais de 80% do volume do comércio mundial de mercadorias é transportado por navios — e a invenção do contêiner padronizado, nos anos 1950, foi uma das grandes responsáveis por baratear esse transporte.',
+    pontosResumo: [
+      'A globalização é a integração crescente entre economias, culturas e sociedades.',
+      'Ela foi impulsionada pela revolução técnico-científico-informacional e pela queda no custo dos transportes.',
+      'Empresas transnacionais espalham etapas da produção por vários países.',
+      'A Divisão Internacional do Trabalho mostra como cada país se especializa na economia mundial.',
+      'Blocos econômicos, como o Mercosul e a União Europeia, reduzem barreiras comerciais entre seus membros.',
+      'O protecionismo e a desglobalização são reações recentes à globalização.',
+    ],
+    palavrasChave: ['globalização', 'transnacionais', 'divisão internacional do trabalho', 'blocos econômicos', 'fluxos', 'neoliberalismo'],
+    secoes: [
+      {
+        ordem: 1,
+        titulo: 'O que impulsionou a globalização',
+        conteudo:
+          'A integração entre os povos não é nova — as Grandes Navegações já conectavam continentes nos séculos XV e XVI. Mas a globalização atual ganhou força a partir da segunda metade do século XX, com a revolução técnico-científico-informacional: computadores, satélites, cabos submarinos e, depois, a internet permitiram que informações e dinheiro circulassem pelo mundo em segundos.\n\nAo mesmo tempo, o transporte de mercadorias ficou muito mais barato com os contêineres, os grandes navios e os portos automatizados. O fim da Guerra Fria, em 1991, também ampliou o alcance da economia de mercado para quase todo o planeta.',
+        saibaMais:
+          'O geógrafo brasileiro Milton Santos chamou de "meio técnico-científico-informacional" o espaço geográfico atual, cada vez mais carregado de ciência, tecnologia e informação.',
+      },
+      {
+        ordem: 2,
+        titulo: 'Empresas transnacionais e cadeias globais de valor',
+        conteudo:
+          'Empresas transnacionais são grandes companhias que atuam em vários países. Elas espalham as etapas da produção pelo mundo de acordo com as vantagens de cada lugar: mão de obra barata, incentivos fiscais, matérias-primas ou proximidade de grandes mercados consumidores.\n\nPor isso, um mesmo produto, como um celular ou um carro, pode ser projetado em um país, ter peças fabricadas em vários outros e ser montado em um terceiro. Essas redes de produção são chamadas de cadeias globais de valor. Em geral, as etapas que geram mais lucro — pesquisa, design e marca — ficam nos países ricos, enquanto a montagem e a extração de matérias-primas ficam nos países em desenvolvimento.',
+      },
+      {
+        ordem: 3,
+        titulo: 'Divisão Internacional do Trabalho',
+        conteudo:
+          'A Divisão Internacional do Trabalho (DIT) descreve como os países se especializam na economia mundial. Na DIT clássica, os países industrializados exportavam produtos manufaturados, e as antigas colônias exportavam matérias-primas e alimentos.\n\nNo século XX, alguns países em desenvolvimento se industrializaram, e a divisão ficou mais complexa. Hoje, a China é a grande "fábrica do mundo", e países como o Brasil têm uma indústria importante, mas continuam dependendo muito da exportação de commodities, como soja, minério de ferro, petróleo e carne. Isso deixa a economia vulnerável às variações de preço no mercado internacional.',
+        saibaMais:
+          'Termos de troca desfavoráveis acontecem quando um país precisa exportar cada vez mais produtos baratos para conseguir importar a mesma quantidade de produtos caros e de alta tecnologia.',
+      },
+      {
+        ordem: 4,
+        titulo: 'Blocos econômicos e protecionismo',
+        conteudo:
+          'Blocos econômicos são acordos entre países para facilitar o comércio e a integração. Eles têm diferentes níveis: na zona de livre comércio, as tarifas entre os membros caem (como no USMCA, entre EUA, México e Canadá); na união aduaneira, há também uma tarifa externa comum (como no Mercosul); no mercado comum, circulam livremente mercadorias, serviços, capitais e pessoas; e na união econômica e monetária existe até uma moeda única, como o euro na União Europeia.\n\nNos últimos anos, cresceram as reações à globalização: países passaram a adotar tarifas e barreiras para proteger suas indústrias (protecionismo), e muitas empresas trouxeram parte da produção de volta para perto de casa. Esse movimento é chamado de desglobalização. Ao mesmo tempo, novos acordos continuam surgindo, como o acordo entre Mercosul e União Europeia, que passou a vigorar provisoriamente em 2026.',
+      },
+    ],
+    conceitos: [
+      { termo: 'Globalização', definicao: 'Integração econômica, cultural e política entre os países, impulsionada por transportes e telecomunicações.' },
+      { termo: 'Empresa transnacional', definicao: 'Grande empresa que atua em vários países e distribui suas etapas de produção pelo mundo.' },
+      { termo: 'Divisão Internacional do Trabalho', definicao: 'Forma como os países se especializam e participam da produção e do comércio mundial.' },
+      { termo: 'Cadeia global de valor', definicao: 'Rede de etapas de produção de um mesmo produto espalhadas por diferentes países.' },
+      { termo: 'Bloco econômico', definicao: 'Acordo entre países para reduzir barreiras comerciais e promover integração econômica.' },
+      { termo: 'Neoliberalismo', definicao: 'Conjunto de ideias que defende menos intervenção do Estado na economia, privatizações e abertura comercial.' },
+      { termo: 'Protecionismo', definicao: 'Política de criar tarifas e barreiras para proteger a produção nacional da concorrência estrangeira.' },
+    ],
+    fontes: [
+      { titulo: 'UNCTAD — Review of Maritime Transport', url: 'https://unctad.org/topic/transport-and-trade-logistics/review-of-maritime-transport' },
+      { titulo: 'Conselho da UE — Os acordos UE-Mercosul em síntese', url: 'https://www.consilium.europa.eu/pt/policies/eu-mercosur-agreements-explained/' },
+      { titulo: 'Organização Mundial do Comércio (OMC)', url: 'https://www.wto.org/' },
+    ],
+  },
+
+  // =====================================================================
+  // DEMOGRAFIA E MIGRAÇÕES
+  // =====================================================================
+  {
+    slug: 'demografia-migracoes',
+    nome: 'Demografia e Migrações',
+    area: 'HUMANA',
+    descricao:
+      'O Brasil está envelhecendo, e rápido. Aprenda a ler pirâmides etárias, entenda a transição demográfica e descubra o que leva milhões de pessoas a deixar sua terra em busca de uma vida nova.',
+    resumo:
+      'Como a população cresce, envelhece e se desloca: indicadores demográficos, transição demográfica, pirâmides etárias e os principais tipos de migração.',
+    introducao:
+      'Demografia é o estudo da população: quantas pessoas existem, como estão distribuídas no território, como nascem, morrem e se deslocam. Esses dados não são apenas números — eles orientam o planejamento de escolas, hospitais, transporte, previdência e moradia. O Brasil vive hoje uma mudança profunda: a população cresce cada vez menos e está envelhecendo rapidamente, enquanto as migrações continuam redesenhando o mapa do país e do mundo.',
+    urlImagem: commons('Brazil population pyramid 1950-2100 UN WPP2024 medium en.gif', 800),
+    creditoImagem: 'Pirâmide etária animada do Brasil, 1950–2100 (dados: ONU, World Population Prospects 2024). Wikimedia Commons (CC BY 4.0)',
+    curiosidade:
+      'Em 1940, a expectativa de vida ao nascer no Brasil era de apenas 45,5 anos. Em 2025, chegou a 76,9 anos, segundo as Tábuas de Mortalidade do IBGE — um ganho de mais de 31 anos em pouco mais de oito décadas.',
+    pontosResumo: [
+      'População absoluta é o total de habitantes; densidade demográfica é habitantes por km².',
+      'Crescimento vegetativo é a diferença entre nascimentos e mortes.',
+      'A transição demográfica é a passagem de altas para baixas taxas de natalidade e mortalidade.',
+      'A taxa de fecundidade no Brasil caiu para menos de 2 filhos por mulher.',
+      'A pirâmide etária brasileira tem base cada vez mais estreita e topo mais largo: o país está envelhecendo.',
+      'Migrações são motivadas por fatores de repulsão e de atração, como trabalho, conflitos e desastres.',
+    ],
+    palavrasChave: ['demografia', 'transição demográfica', 'pirâmide etária', 'envelhecimento', 'migração', 'refugiados'],
+    secoes: [
+      {
+        ordem: 1,
+        titulo: 'Os principais indicadores demográficos',
+        conteudo:
+          'População absoluta é o número total de habitantes de um lugar. Já a densidade demográfica é a população dividida pela área (habitantes por km²). Um país pode ser populoso e pouco povoado ao mesmo tempo, como o Brasil: tem muitos habitantes, mas uma área enorme, com grandes vazios demográficos no interior.\n\nA taxa de natalidade e a taxa de mortalidade indicam quantos nascimentos e quantas mortes ocorrem por mil habitantes em um ano. A diferença entre elas é o crescimento vegetativo (ou natural). Somando o saldo migratório, chega-se ao crescimento total da população.\n\nA taxa de fecundidade é a média de filhos por mulher. Para uma população se manter estável no longo prazo, ela precisa ser de cerca de 2,1 filhos (nível de reposição). No Brasil, ela já está abaixo de 2.',
+      },
+      {
+        ordem: 2,
+        titulo: 'Transição demográfica',
+        conteudo:
+          'A transição demográfica é a passagem de um padrão com muitos nascimentos e muitas mortes para outro com poucos nascimentos e poucas mortes. Ela acontece em etapas.\n\nPrimeiro cai a mortalidade, graças a vacinas, antibióticos, saneamento básico e melhor alimentação. Como a natalidade continua alta, a população cresce muito rápido — foi o que aconteceu no Brasil entre as décadas de 1940 e 1960, a chamada explosão demográfica.\n\nDepois, cai a natalidade, por causa da urbanização, do maior acesso à educação, da entrada das mulheres no mercado de trabalho e dos métodos contraceptivos. O crescimento desacelera até quase parar. O Brasil está em fase avançada desse processo: a população cresce cada vez menos, e as projeções do IBGE indicam que ela deve começar a diminuir no início da década de 2040.',
+        saibaMais:
+          'Bônus demográfico é o período em que a proporção de pessoas em idade de trabalhar é muito maior que a de crianças e idosos. É uma janela de oportunidade para o crescimento econômico — e o Brasil está chegando ao fim dela.',
+      },
+      {
+        ordem: 3,
+        titulo: 'Pirâmides etárias e envelhecimento',
+        conteudo:
+          'A pirâmide etária é um gráfico que mostra a população por faixa de idade e sexo: homens de um lado, mulheres do outro, jovens na base e idosos no topo.\n\nUma pirâmide com base larga e topo estreito indica muitos jovens, alta natalidade e baixa expectativa de vida — típica de países em desenvolvimento no início da transição. Uma pirâmide com base estreita e topo largo indica população envelhecida, comum em países desenvolvidos.\n\nA pirâmide brasileira está mudando de forma rapidamente: a base se estreita, porque nascem menos crianças, e o topo se alarga, porque as pessoas vivem mais. O envelhecimento traz desafios para a previdência, a saúde, o mercado de trabalho e a acessibilidade das cidades.',
+      },
+      {
+        ordem: 4,
+        titulo: 'Migrações internas e internacionais',
+        conteudo:
+          'Migrar é se deslocar para viver em outro lugar. As migrações são explicadas por fatores de repulsão (o que expulsa: pobreza, desemprego, violência, guerras, desastres ambientais) e fatores de atração (o que atrai: empregos, segurança, serviços, presença de familiares).\n\nNo Brasil, os fluxos internos mais marcantes foram o êxodo rural e a migração de nordestinos para o Sudeste ao longo do século XX. Depois, ganharam força a migração para as fronteiras agrícolas do Centro-Oeste e do Norte e a migração de retorno ao Nordeste.\n\nNo mundo, dezenas de milhões de pessoas são deslocadas à força. Refugiados são aqueles que cruzam uma fronteira fugindo de perseguição, guerra ou graves violações de direitos; deslocados internos fogem pelos mesmos motivos, mas permanecem no próprio país. O Brasil recebe imigrantes e refugiados principalmente da Venezuela, do Haiti e de outros países latino-americanos.',
+      },
+    ],
+    conceitos: [
+      { termo: 'Densidade demográfica', definicao: 'População de um lugar dividida pela sua área, em habitantes por km².' },
+      { termo: 'Crescimento vegetativo', definicao: 'Diferença entre o número de nascimentos e o número de mortes em um período.' },
+      { termo: 'Taxa de fecundidade', definicao: 'Número médio de filhos que uma mulher tem ao longo da vida.' },
+      { termo: 'Expectativa de vida', definicao: 'Número médio de anos que uma pessoa deve viver, considerando as condições de mortalidade atuais.' },
+      { termo: 'Transição demográfica', definicao: 'Passagem de altas para baixas taxas de natalidade e mortalidade ao longo do desenvolvimento.' },
+      { termo: 'Pirâmide etária', definicao: 'Gráfico que representa a população por faixa de idade e sexo.' },
+      { termo: 'Migração pendular', definicao: 'Deslocamento diário entre o local de moradia e o local de trabalho ou estudo.' },
+      { termo: 'Refugiado', definicao: 'Pessoa que cruza uma fronteira internacional fugindo de perseguição, guerra ou violação de direitos.' },
+    ],
+    fontes: [
+      { titulo: 'IBGE — População', url: 'https://www.ibge.gov.br/estatisticas/sociais/populacao.html' },
+      { titulo: 'IBGE — Tábuas de Mortalidade', url: 'https://www.ibge.gov.br/estatisticas/sociais/saude/9126-tabuas-de-mortalidade.html' },
+      { titulo: 'ACNUR — Agência da ONU para Refugiados', url: 'https://www.acnur.org/br' },
+    ],
+  },
+
+  // =====================================================================
+  // CARTOGRAFIA
+  // =====================================================================
+  {
+    slug: 'cartografia',
+    nome: 'Cartografia',
+    area: 'HUMANA',
+    descricao:
+      'Todo mapa distorce a realidade, e saber disso muda tudo. Domine escalas, coordenadas, fusos horários e projeções e nunca mais erre uma questão de mapa no ENEM.',
+    resumo:
+      'Como ler e interpretar mapas: elementos do mapa, escalas, coordenadas geográficas, fusos horários e projeções cartográficas.',
+    introducao:
+      'Cartografia é a ciência e a arte de representar a superfície da Terra em mapas. Como a Terra é quase uma esfera e o mapa é plano, todo mapa tem algum tipo de distorção — e cada escolha do cartógrafo mostra algumas coisas e esconde outras. Saber ler mapas é uma das habilidades mais cobradas em Geografia: com ela, você calcula distâncias, localiza qualquer ponto do planeta e percebe as intenções por trás de cada representação.',
+    urlImagem: commons('Mercator projection SW.jpg'),
+    creditoImagem: 'O mundo na projeção de Mercator. Imagem: Strebe / Wikimedia Commons (CC BY-SA 3.0)',
+    curiosidade:
+      'Na projeção de Mercator, a Groenlândia parece ter o tamanho da África. Na realidade, a África é cerca de 14 vezes maior: tem mais de 30 milhões de km², contra pouco mais de 2 milhões de km² da Groenlândia.',
+    pontosResumo: [
+      'Todo mapa deve ter título, legenda, escala, orientação e fonte.',
+      'Escala é a relação entre o tamanho no mapa e o tamanho real.',
+      'Quanto menor o denominador da escala, maior a escala e mais detalhes o mapa mostra.',
+      'Latitude é medida a partir do Equador; longitude, a partir do Meridiano de Greenwich.',
+      'Cada fuso horário corresponde a 15° de longitude; para leste as horas aumentam.',
+      'Toda projeção distorce algo: Mercator preserva formas, Peters preserva áreas.',
+    ],
+    palavrasChave: ['escala', 'latitude', 'longitude', 'fuso horário', 'projeção cartográfica', 'Mercator'],
+    secoes: [
+      {
+        ordem: 1,
+        titulo: 'Elementos de um mapa e escala',
+        conteudo:
+          'Um mapa completo tem título (o que está sendo mostrado), legenda (o significado dos símbolos e cores), escala, orientação (rosa dos ventos ou seta indicando o norte) e fonte dos dados.\n\nA escala é a relação entre o tamanho no mapa e o tamanho real. A escala numérica é escrita como uma fração: 1:100.000 significa que 1 cm no mapa equivale a 100.000 cm na realidade, ou seja, 1 km. A escala gráfica é uma régua desenhada no mapa, que mostra visualmente quanto vale cada segmento.\n\nAtenção à pegadinha: quanto MENOR o denominador, MAIOR a escala e MAIS detalhes. Uma planta de bairro (1:5.000) tem escala grande e mostra ruas e casas; um mapa-múndi (1:50.000.000) tem escala pequena e mostra apenas continentes e países.',
+        saibaMais:
+          'Para calcular a distância real, multiplique a distância medida no mapa pelo denominador da escala e depois converta as unidades. Exemplo: 4 cm em um mapa de 1:250.000 → 4 × 250.000 = 1.000.000 cm = 10 km.',
+      },
+      {
+        ordem: 2,
+        titulo: 'Coordenadas geográficas',
+        conteudo:
+          'Para localizar qualquer ponto da Terra, usamos uma rede de linhas imaginárias. Os paralelos são linhas horizontais; o principal é a Linha do Equador (0°), que divide o planeta em hemisférios Norte e Sul. Outros paralelos importantes são os trópicos de Câncer e de Capricórnio e os círculos polares.\n\nOs meridianos são linhas verticais que vão de um polo ao outro; o principal é o Meridiano de Greenwich (0°), que divide a Terra em hemisférios Leste (oriental) e Oeste (ocidental).\n\nA latitude é a distância em graus de um ponto até o Equador, de 0° a 90° Norte ou Sul. A longitude é a distância em graus até Greenwich, de 0° a 180° Leste ou Oeste. Juntas, elas formam as coordenadas geográficas — o "endereço" de qualquer lugar do planeta, usado inclusive pelo GPS do celular.',
+      },
+      {
+        ordem: 3,
+        titulo: 'Fusos horários',
+        conteudo:
+          'A Terra gira 360° em torno de si mesma em cerca de 24 horas. Dividindo 360 por 24, chegamos a 15°: cada fuso horário corresponde, em teoria, a 15° de longitude, e cada fuso representa uma hora de diferença.\n\nA regra de ouro é: indo para leste, as horas aumentam; indo para oeste, diminuem. Isso acontece porque a Terra gira de oeste para leste, então o Sol "nasce" primeiro nos lugares mais a leste.\n\nNa prática, os limites dos fusos seguem fronteiras políticas, e não linhas retas. O Brasil tem quatro fusos horários, e o horário oficial de Brasília fica 3 horas atrás de Greenwich (UTC−3). A Linha Internacional de Data, próxima ao meridiano de 180°, marca a mudança do dia no calendário.',
+        saibaMais:
+          'Exemplo: se em Brasília (UTC−3) são 10h, em Londres (UTC+0) são 13h, e em Tóquio (UTC+9) são 22h do mesmo dia.',
+      },
+      {
+        ordem: 4,
+        titulo: 'Projeções cartográficas',
+        conteudo:
+          'Projeção cartográfica é a técnica de representar a superfície curva da Terra em um plano. Não existe projeção perfeita: toda projeção distorce formas, áreas, distâncias ou ângulos.\n\nA projeção de Mercator (século XVI) é conforme: preserva as formas e os ângulos, o que a tornou ótima para navegação. Em compensação, aumenta muito as áreas perto dos polos, fazendo a Europa e a América do Norte parecerem maiores do que são.\n\nA projeção de Peters é equivalente: preserva o tamanho real das áreas, mas distorce as formas, deixando os continentes "esticados". Ela foi usada como crítica à visão eurocêntrica do mapa de Mercator, porque mostra a verdadeira dimensão da África e da América do Sul.\n\nJá a projeção azimutal (ou polar) representa a Terra a partir de um ponto central e é muito usada em mapas das regiões polares e no símbolo da ONU.',
+      },
+    ],
+    conceitos: [
+      { termo: 'Escala', definicao: 'Relação entre as dimensões representadas no mapa e as dimensões reais do terreno.' },
+      { termo: 'Legenda', definicao: 'Explicação do significado dos símbolos, cores e sinais usados em um mapa.' },
+      { termo: 'Latitude', definicao: 'Distância angular de um ponto até a Linha do Equador, de 0° a 90° Norte ou Sul.' },
+      { termo: 'Longitude', definicao: 'Distância angular de um ponto até o Meridiano de Greenwich, de 0° a 180° Leste ou Oeste.' },
+      { termo: 'Fuso horário', definicao: 'Faixa da Terra, de cerca de 15° de longitude, que adota o mesmo horário.' },
+      { termo: 'Projeção cartográfica', definicao: 'Técnica de representar a superfície curva da Terra em um plano, sempre com alguma distorção.' },
+      { termo: 'Projeção conforme', definicao: 'Projeção que preserva formas e ângulos, mas distorce as áreas, como a de Mercator.' },
+      { termo: 'Projeção equivalente', definicao: 'Projeção que preserva o tamanho real das áreas, mas distorce as formas, como a de Peters.' },
+    ],
+    fontes: [
+      { titulo: 'IBGE — Atlas Geográfico Escolar', url: 'https://atlasescolar.ibge.gov.br/' },
+      { titulo: 'IBGE Educa', url: 'https://educa.ibge.gov.br/' },
+    ],
+  },
+
+  // =====================================================================
+  // CLIMA
+  // =====================================================================
+  {
+    slug: 'clima',
+    nome: 'Clima, Tempo e Massas de Ar',
+    area: 'HUMANA',
+    descricao:
+      'Por que faz frio de repente em pleno outono? Entenda a diferença entre tempo e clima, como as massas de ar circulam pelo Brasil e o que o El Niño tem a ver com secas e enchentes.',
+    resumo:
+      'A diferença entre tempo e clima, os elementos e fatores climáticos, as massas de ar que atuam no Brasil, os climas brasileiros e fenômenos como El Niño e La Niña.',
+    introducao:
+      'Climatologia é o estudo do comportamento da atmosfera. Ela explica por que chove muito na Amazônia e pouco no sertão, por que o Sul tem geadas e por que um aquecimento no Oceano Pacífico pode causar secas no Nordeste e enchentes no Rio Grande do Sul. O primeiro passo é não confundir tempo com clima: tempo é o estado da atmosfera agora ("hoje está chovendo"); clima é o padrão observado ao longo de muitos anos ("o Nordeste tem verões chuvosos no litoral").',
+    urlImagem: commons('South America satellite orthographic.jpg'),
+    creditoImagem: 'América do Sul vista do espaço (composição Blue Marble). Imagem: NASA / Wikimedia Commons (domínio público)',
+    curiosidade:
+      'A maior temperatura já registrada oficialmente no Brasil foi de 44,8 °C, em Araçuaí (MG), em 19 de novembro de 2023, segundo o Instituto Nacional de Meteorologia (Inmet).',
+    pontosResumo: [
+      'Tempo é o estado momentâneo da atmosfera; clima é o padrão observado por pelo menos 30 anos.',
+      'Elementos do clima são o que medimos (temperatura, umidade, pressão, chuvas e ventos).',
+      'Fatores do clima explicam o clima de cada lugar (latitude, altitude, maritimidade, massas de ar).',
+      'Cinco massas de ar atuam no Brasil; a Polar atlântica traz frentes frias e geadas.',
+      'O Brasil tem climas equatorial, tropical, tropical de altitude, semiárido e subtropical.',
+      'O El Niño costuma trazer chuva ao Sul e seca ao Norte e ao Nordeste; a La Niña tende ao oposto.',
+    ],
+    palavrasChave: ['tempo', 'clima', 'massas de ar', 'frente fria', 'El Niño', 'amplitude térmica'],
+    secoes: [
+      {
+        ordem: 1,
+        titulo: 'Elementos e fatores do clima',
+        conteudo:
+          'Os elementos do clima são aquilo que medimos nas estações meteorológicas: temperatura, umidade do ar, pressão atmosférica, precipitação (chuva, neve, granizo) e ventos.\n\nOs fatores do clima são o que explica por que cada lugar tem o clima que tem:\n• Latitude: quanto mais perto do Equador, mais diretos chegam os raios solares e mais quente é o lugar.\n• Altitude: quanto mais alto, mais frio, porque o ar é mais rarefeito e retém menos calor (cerca de 0,6 °C a menos a cada 100 m).\n• Maritimidade e continentalidade: perto do mar, as temperaturas variam menos ao longo do dia e do ano e há mais umidade; no interior do continente, a amplitude térmica é maior.\n• Massas de ar, correntes marítimas, relevo e vegetação também influenciam fortemente.',
+        saibaMais:
+          'Amplitude térmica é a diferença entre a temperatura máxima e a mínima de um período. Desertos, por exemplo, têm grande amplitude térmica diária: dias muito quentes e noites frias.',
+      },
+      {
+        ordem: 2,
+        titulo: 'Massas de ar que atuam no Brasil',
+        conteudo:
+          'Massa de ar é um grande volume de ar que adquire as características de temperatura e umidade do lugar onde se forma. Cinco massas atuam no Brasil:\n• Equatorial continental (mEc): quente e úmida, forma-se sobre a Amazônia e leva chuvas ao interior do país, principalmente no verão.\n• Equatorial atlântica (mEa): quente e úmida, atua no litoral norte e nordeste.\n• Tropical atlântica (mTa): quente e úmida, forma-se no oceano e traz chuvas ao litoral leste.\n• Tropical continental (mTc): quente e seca, forma-se na região do Chaco e causa tempo seco no Centro-Oeste.\n• Polar atlântica (mPa): fria e úmida, vem do sul, principalmente no inverno.\n\nQuando a mPa avança e encontra uma massa quente, forma-se uma frente fria: o ar frio empurra o quente para cima, formando nuvens e chuva, seguidas de queda de temperatura. A mPa causa geadas no Sul e, às vezes, a friagem, uma queda brusca de temperatura na Amazônia.',
+      },
+      {
+        ordem: 3,
+        titulo: 'Os climas do Brasil',
+        conteudo:
+          'Por ser um país muito extenso e quase todo na zona tropical, o Brasil tem climas predominantemente quentes, mas com grandes diferenças nas chuvas:\n• Equatorial: quente e chuvoso o ano todo, típico da Amazônia.\n• Tropical: quente, com verão chuvoso e inverno seco, típico do Brasil central.\n• Tropical de altitude: temperaturas mais amenas por causa da altitude, nas serras do Sudeste.\n• Tropical litorâneo (ou úmido): quente e chuvoso, na faixa costeira influenciada pela mTa.\n• Semiárido: quente, com pouca chuva e mal distribuída, no sertão nordestino.\n• Subtropical: estações bem definidas, invernos frios com geadas e chuvas distribuídas ao longo do ano, no Sul.',
+        saibaMais:
+          'A seca do semiárido não acontece por falta de água no planeta: a região fica a sotavento de planaltos e recebe massas de ar que já perderam umidade, além de sofrer influência de fenômenos como o El Niño.',
+      },
+      {
+        ordem: 4,
+        titulo: 'El Niño, La Niña e eventos extremos',
+        conteudo:
+          'El Niño é o aquecimento anormal das águas superficiais do Oceano Pacífico perto do Equador. Ele altera a circulação dos ventos e das chuvas em boa parte do planeta. No Brasil, costuma aumentar as chuvas e o risco de enchentes no Sul e provocar secas no Norte e no Nordeste, além de elevar as temperaturas em grande parte do país.\n\nLa Niña é o resfriamento dessas águas e tende a provocar efeitos opostos: mais seca no Sul e mais chuva no Norte e no Nordeste.\n\nCom o aquecimento global, eventos extremos — ondas de calor, secas prolongadas e chuvas muito intensas — estão ficando mais frequentes. Órgãos como o Inmet e o Cemaden monitoram o tempo e emitem alertas para que a população e a Defesa Civil possam se preparar.',
+      },
+    ],
+    conceitos: [
+      { termo: 'Tempo atmosférico', definicao: 'Estado momentâneo da atmosfera em um lugar e em um momento.' },
+      { termo: 'Clima', definicao: 'Padrão médio das condições atmosféricas de um lugar observado por pelo menos 30 anos.' },
+      { termo: 'Massa de ar', definicao: 'Grande volume de ar com temperatura e umidade semelhantes às do lugar onde se formou.' },
+      { termo: 'Frente fria', definicao: 'Zona de encontro em que uma massa de ar frio avança sobre uma massa quente, causando chuva e queda de temperatura.' },
+      { termo: 'Amplitude térmica', definicao: 'Diferença entre as temperaturas máxima e mínima registradas em um período.' },
+      { termo: 'Maritimidade', definicao: 'Influência do oceano que reduz a variação de temperatura e aumenta a umidade em áreas costeiras.' },
+      { termo: 'El Niño', definicao: 'Aquecimento anormal das águas do Pacífico Equatorial que altera chuvas e temperaturas em várias regiões do mundo.' },
+      { termo: 'Friagem', definicao: 'Queda brusca de temperatura na Amazônia causada pelo avanço da Massa Polar atlântica.' },
+    ],
+    fontes: [
+      { titulo: 'INMET — Instituto Nacional de Meteorologia', url: 'https://portal.inmet.gov.br/' },
+      { titulo: 'INMET — El Niño em 2026', url: 'https://portal.inmet.gov.br/noticias/el-nino-em-2026' },
+      { titulo: 'Cemaden — Centro Nacional de Monitoramento e Alertas de Desastres Naturais', url: 'https://www.gov.br/cemaden/pt-br' },
+    ],
+  },
+
+  // =====================================================================
+  // RELEVO
+  // =====================================================================
+  {
+    slug: 'relevo',
+    nome: 'Relevo e Agentes Modeladores',
+    area: 'HUMANA',
+    descricao:
+      'Montanhas sobem, rochas se desfazem e rios esculpem vales, tudo ao mesmo tempo. Descubra as forças de dentro e de fora da Terra que moldam a paisagem e por que o Brasil quase não tem terremotos.',
+    resumo:
+      'A estrutura da Terra, as placas tectônicas, os agentes internos e externos que formam e transformam o relevo e as características do relevo brasileiro.',
+    introducao:
+      'Relevo são as formas da superfície terrestre: montanhas, planaltos, planícies e depressões. Ele é resultado de uma disputa permanente entre dois grupos de forças. As forças internas, que vêm do interior da Terra, criam e elevam o terreno. As forças externas, movidas pelo Sol, pela água, pelo vento e pela gravidade, desgastam e esculpem esse terreno. Entender essa disputa explica desde a formação dos Andes até os deslizamentos de terra nas cidades brasileiras.',
+    urlImagem: commons('Pão de Açucar (RJ).jpg'),
+    creditoImagem: 'Pão de Açúcar, Rio de Janeiro. Foto: Anna Chiara Bressi / Wikimedia Commons (CC BY-SA 4.0)',
+    curiosidade:
+      'O ponto mais alto do Brasil é o Pico da Neblina, no Amazonas, na fronteira com a Venezuela. Uma remedição feita pelo IBGE em 2016 indicou 2.995,30 metros de altitude — ou seja, nenhum ponto do país chega a 3 mil metros.',
+    pontosResumo: [
+      'A crosta terrestre é dividida em placas tectônicas que se movem sobre o manto.',
+      'Agentes internos (tectonismo, vulcanismo e terremotos) constroem o relevo.',
+      'Agentes externos (intemperismo, erosão e sedimentação) esculpem o relevo.',
+      'Intemperismo é a desagregação da rocha no lugar; erosão é a remoção e o transporte do material.',
+      'Planaltos são áreas onde predomina a erosão; planícies, onde predomina a sedimentação.',
+      'O Brasil fica no interior da Placa Sul-Americana, por isso tem relevo antigo e baixa atividade sísmica.',
+    ],
+    palavrasChave: ['placas tectônicas', 'tectonismo', 'intemperismo', 'erosão', 'planalto', 'planície'],
+    secoes: [
+      {
+        ordem: 1,
+        titulo: 'A estrutura da Terra e as placas tectônicas',
+        conteudo:
+          'A Terra é formada por camadas: a crosta, fina e rochosa, onde vivemos; o manto, de rochas muito quentes que se comportam como um material pastoso ao longo de milhões de anos; e o núcleo, extremamente quente, formado principalmente por ferro e níquel.\n\nA crosta não é uma peça única: ela é dividida em placas tectônicas, que se movem lentamente — alguns centímetros por ano — sobre o manto. Esse movimento é impulsionado pelas correntes de convecção do calor interno da Terra.\n\nNos limites entre as placas acontece a maior parte dos terremotos e vulcões. Quando as placas se afastam (limite divergente), forma-se nova crosta, como na dorsal do Oceano Atlântico. Quando se chocam (limite convergente), formam-se cordilheiras e fossas oceânicas. Quando deslizam lado a lado (limite transformante), acumulam tensão que é liberada em terremotos.',
+        saibaMais:
+          'A teoria da deriva continental, proposta por Alfred Wegener no início do século XX, sugeria que os continentes já estiveram unidos em um supercontinente chamado Pangeia. O encaixe entre o litoral do Brasil e o da África é uma das evidências mais famosas.',
+      },
+      {
+        ordem: 2,
+        titulo: 'Agentes internos: as forças que constroem',
+        conteudo:
+          'Os agentes internos (ou endógenos) vêm do interior do planeta e são responsáveis por criar e elevar formas de relevo:\n• Tectonismo: movimento das placas e deformações da crosta. Pode formar dobramentos — quando camadas de rocha se enrugam pelo choque das placas, originando grandes cordilheiras, como os Andes e o Himalaia — e falhas, quando as rochas se quebram e se deslocam.\n• Vulcanismo: saída de magma do interior da Terra para a superfície, formando vulcões, derrames de lava e novas rochas.\n• Abalos sísmicos (terremotos): vibrações causadas pela liberação repentina de energia acumulada, principalmente no encontro entre placas. No oceano, podem provocar tsunamis.',
+      },
+      {
+        ordem: 3,
+        titulo: 'Agentes externos: as forças que esculpem',
+        conteudo:
+          'Os agentes externos (ou exógenos) atuam na superfície e desgastam o relevo ao longo do tempo:\n• Intemperismo: decomposição ou desagregação da rocha no próprio lugar. Pode ser físico (a variação de temperatura faz a rocha dilatar e contrair até rachar), químico (a água reage com os minerais, muito comum em climas quentes e úmidos como o do Brasil) ou biológico (raízes e seres vivos quebram a rocha).\n• Erosão: remoção e transporte do material desgastado pela água da chuva (erosão pluvial), dos rios (fluvial), do mar (marinha), do vento (eólica), do gelo (glacial) ou pela gravidade, como nos deslizamentos.\n• Sedimentação: depósito desse material em áreas mais baixas, como várzeas, deltas e o fundo dos oceanos, formando planícies.\n\nA ação humana também é um agente externo importante: desmatamento, mineração, obras e cortes em encostas aceleram a erosão e aumentam o risco de deslizamentos e voçorocas.',
+        saibaMais:
+          'O solo é resultado do intemperismo das rochas somado à matéria orgânica. Em regiões tropicais úmidas, o intemperismo químico intenso forma solos profundos, mas muitas vezes pobres em nutrientes.',
+      },
+      {
+        ordem: 4,
+        titulo: 'Formas de relevo e o relevo brasileiro',
+        conteudo:
+          'As principais formas de relevo são:\n• Planalto: superfície elevada e irregular, onde predomina a erosão.\n• Planície: superfície plana e geralmente baixa, onde predomina a sedimentação.\n• Depressão: área mais baixa que o terreno ao redor. Pode ser absoluta (abaixo do nível do mar) ou relativa.\n• Montanha: grande elevação, geralmente formada por dobramentos ou vulcanismo.\n\nO Brasil fica no interior da Placa Sul-Americana, longe das bordas. Por isso não tem dobramentos modernos nem vulcões ativos, e os terremotos são raros e de baixa magnitude. O relevo brasileiro é muito antigo e foi intensamente desgastado pela erosão ao longo de milhões de anos, o que explica as altitudes modestas e o predomínio de planaltos, planícies e depressões. Formas marcantes, como o Pão de Açúcar, são blocos de rocha muito resistente que sobraram depois que o material ao redor foi erodido.',
+      },
+    ],
+    conceitos: [
+      { termo: 'Placa tectônica', definicao: 'Grande bloco da crosta terrestre que se move lentamente sobre o manto.' },
+      { termo: 'Tectonismo', definicao: 'Movimentos da crosta causados pela dinâmica interna da Terra, que formam dobramentos e falhas.' },
+      { termo: 'Dobramento', definicao: 'Enrugamento das camadas de rocha causado pelo choque entre placas, que forma cordilheiras.' },
+      { termo: 'Intemperismo', definicao: 'Conjunto de processos físicos, químicos e biológicos que desagregam ou decompõem as rochas no próprio local.' },
+      { termo: 'Erosão', definicao: 'Desgaste, remoção e transporte de materiais da superfície por água, vento, gelo ou gravidade.' },
+      { termo: 'Sedimentação', definicao: 'Depósito de materiais transportados pela erosão em áreas mais baixas.' },
+      { termo: 'Planalto', definicao: 'Superfície elevada e irregular onde predominam os processos de erosão.' },
+      { termo: 'Planície', definicao: 'Superfície plana e geralmente baixa onde predominam os processos de sedimentação.' },
+    ],
+    fontes: [
+      { titulo: 'SGB — Serviço Geológico do Brasil', url: 'https://www.sgb.gov.br/' },
+      { titulo: 'USGS — Earthquake Hazards Program', url: 'https://earthquake.usgs.gov/' },
+      { titulo: 'IBGE Educa', url: 'https://educa.ibge.gov.br/' },
+    ],
+  },
+
+  // =====================================================================
+  // GEOPOLÍTICA
+  // =====================================================================
+  {
+    slug: 'geopolitica',
+    nome: 'Geopolítica e Organização Mundial',
+    area: 'HUMANA',
+    descricao:
+      'Quem manda no mundo? Da Guerra Fria ao BRICS, entenda as disputas de poder, os conflitos por território e o papel de blocos e organizações como a ONU no tabuleiro global.',
+    resumo:
+      'As relações de poder entre os países: as ordens mundiais, os conflitos territoriais e o papel das organizações internacionais e dos blocos de poder.',
+    introducao:
+      'Geopolítica estuda as relações de poder entre países e outros atores no espaço geográfico: quem controla territórios, recursos e rotas estratégicas, e como alianças, guerras e acordos mudam o mapa do mundo. Ela ajuda a responder perguntas como: por que certas regiões vivem em conflito permanente? Por que alguns países têm poder de veto na ONU? E qual é o lugar do Brasil nesse tabuleiro?',
+    urlImagem: commons('UN General Assembly hall.jpg'),
+    creditoImagem: 'Salão da Assembleia Geral da ONU, Nova York. Foto: Patrick Gruban / Wikimedia Commons (CC BY-SA 2.0)',
+    curiosidade:
+      'Por uma tradição que vem desde os primeiros anos da ONU, é o Brasil quem faz o discurso de abertura do debate geral da Assembleia Geral todos os anos, logo após o secretário-geral.',
+    pontosResumo: [
+      'Geopolítica estuda as relações entre poder, território e recursos.',
+      'Na Guerra Fria (1947–1991), o mundo era bipolar, dividido entre EUA e URSS.',
+      'Após 1991, os EUA ficaram como única superpotência militar; hoje o mundo é cada vez mais multipolar.',
+      'A ONU foi criada em 1945 para promover a paz; seu Conselho de Segurança tem cinco membros com poder de veto.',
+      'Conflitos territoriais envolvem disputas por fronteiras, recursos e questões étnicas e religiosas.',
+      'O BRICS reúne economias emergentes e defende mais espaço para o Sul Global.',
+    ],
+    palavrasChave: ['geopolítica', 'Guerra Fria', 'multipolaridade', 'ONU', 'soberania', 'BRICS'],
+    secoes: [
+      {
+        ordem: 1,
+        titulo: 'Da Guerra Fria ao mundo multipolar',
+        conteudo:
+          'Depois da Segunda Guerra Mundial, o mundo se dividiu em dois blocos: o capitalista, liderado pelos Estados Unidos, e o socialista, liderado pela União Soviética (URSS). Esse período, de 1947 a 1991, ficou conhecido como Guerra Fria e marcou uma ordem bipolar. As duas superpotências nunca se enfrentaram diretamente, mas disputaram influência por meio da corrida armamentista e nuclear, da corrida espacial e de conflitos indiretos, como as guerras da Coreia e do Vietnã. O Muro de Berlim, que dividia a Alemanha, era o grande símbolo dessa divisão.\n\nCom o fim da URSS, em 1991, surgiu a chamada Nova Ordem Mundial. Os EUA ficaram como única superpotência militar (unipolaridade), mas o poder econômico já era dividido com a Europa e o Japão. Hoje fala-se em um mundo multipolar, com o crescimento da China, a reafirmação da Rússia e a ascensão de potências emergentes, como Índia e Brasil.',
+        saibaMais:
+          'Países que não se alinharam a nenhum dos dois blocos durante a Guerra Fria formaram o Movimento dos Não Alinhados. A expressão "Terceiro Mundo" surgiu nesse contexto, para designar os países que não pertenciam nem ao bloco capitalista desenvolvido nem ao socialista.',
+      },
+      {
+        ordem: 2,
+        titulo: 'Poder, território e soberania',
+        conteudo:
+          'O Estado é a principal unidade da geopolítica. Ele exerce soberania — a autoridade sobre seu território e sua população — dentro de fronteiras reconhecidas internacionalmente.\n\nO poder de um país pode ser exercido de várias formas. O hard power é o poder baseado na força militar e econômica: exércitos, sanções e pressão comercial. O soft power é a capacidade de influenciar pela cultura, pela diplomacia, pela ciência e pela imagem internacional, sem usar a força. A hegemonia é a liderança exercida por um país sobre outros, combinando essas formas de poder.\n\nO controle de recursos estratégicos — petróleo, gás, água doce, minérios e terras raras — e de rotas comerciais, como canais e estreitos marítimos, está no centro de muitas disputas geopolíticas.',
+      },
+      {
+        ordem: 3,
+        titulo: 'Conflitos territoriais',
+        conteudo:
+          'Conflitos territoriais são disputas pelo controle, pela posse ou pelo reconhecimento de uma área. Eles podem envolver fronteiras mal definidas, recursos naturais valiosos, rotas estratégicas ou grupos étnicos e religiosos que reivindicam autonomia ou um Estado próprio.\n\nMuitas fronteiras atuais foram traçadas por potências coloniais sem considerar os povos que viviam nas regiões, como na partilha da África no século XIX. Isso ajuda a explicar tensões e guerras que persistem até hoje.\n\nAlém das guerras entre países, existem conflitos internos, movimentos separatistas e disputas por recursos. Esses conflitos provocam deslocamentos forçados de milhões de pessoas e crises humanitárias.',
+      },
+      {
+        ordem: 4,
+        titulo: 'Organizações internacionais e blocos de poder',
+        conteudo:
+          'A ONU (Organização das Nações Unidas) foi criada em 1945, após a Segunda Guerra, para promover a paz, a cooperação e os direitos humanos. Começou com 51 países e hoje reúne 193. Seu órgão mais poderoso é o Conselho de Segurança, que tem cinco membros permanentes com poder de veto — Estados Unidos, Rússia, China, Reino Unido e França — e dez membros rotativos. Muitos países, como o Brasil, a Índia, a Alemanha e o Japão, defendem a reforma do Conselho para torná-lo mais representativo do mundo atual.\n\nOutras organizações importantes são a OTAN, aliança militar liderada pelos EUA e por países europeus; a OMC, que regula o comércio internacional; e o FMI e o Banco Mundial, voltados às finanças e ao desenvolvimento.\n\nO BRICS, criado por Brasil, Rússia, Índia e China e depois ampliado com a África do Sul e outros países, reúne economias emergentes e defende mais espaço para o Sul Global nas decisões mundiais, como a reforma da ONU e o uso de moedas locais no comércio.',
+      },
+    ],
+    conceitos: [
+      { termo: 'Geopolítica', definicao: 'Estudo das relações entre poder, território e recursos no espaço geográfico.' },
+      { termo: 'Soberania', definicao: 'Autoridade de um Estado sobre seu território e sua população.' },
+      { termo: 'Ordem bipolar', definicao: 'Configuração mundial dividida entre duas superpotências, como EUA e URSS na Guerra Fria.' },
+      { termo: 'Multipolaridade', definicao: 'Configuração mundial em que o poder está distribuído entre vários países ou blocos.' },
+      { termo: 'Hegemonia', definicao: 'Liderança ou predomínio de um país sobre outros, pela força militar, econômica ou cultural.' },
+      { termo: 'Soft power', definicao: 'Capacidade de influenciar outros países pela cultura, diplomacia e imagem, sem usar a força.' },
+      { termo: 'Poder de veto', definicao: 'Direito dos cinco membros permanentes do Conselho de Segurança da ONU de bloquear uma decisão.' },
+    ],
+    fontes: [
+      { titulo: 'ONU Brasil', url: 'https://brasil.un.org/pt-br' },
+      { titulo: 'Carta das Nações Unidas', url: 'https://www.un.org/en/about-us/un-charter' },
+      { titulo: 'Declaração de Nova Délhi — 18ª Cúpula do BRICS (2026)', url: 'https://www.pmindia.gov.in/en/news_updates/brics-new-delhi-declaration-building-for-resilience-innovation-cooperation-and-sustainability/' },
+    ],
+  },
+];
+
+// Estima o tempo de leitura (em minutos) de uma matéria, a ~200 palavras por minuto.
+function calcularTempoLeitura(tema) {
+  const textos = [
+    tema.introducao,
+    tema.curiosidade,
+    ...tema.pontosResumo,
+    ...tema.secoes.flatMap((s) => [s.titulo, s.conteudo, s.saibaMais]),
+    ...tema.conceitos.flatMap((c) => [c.termo, c.definicao]),
+  ].filter(Boolean);
+  const palavras = textos.join(' ').split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(palavras / 200));
+}
+
 async function main() {
   console.log('🌎 Iniciando seed do geoGoats...');
 
   // ATENÇÃO: apaga TODOS os dados existentes antes de inserir os exemplos.
   // TRUNCATE ... RESTART IDENTITY zera os contadores de ID, então, a cada
   // execução, os registros voltam a ter id 1, 2, 3... (deleteMany não faz isso).
-  // Os nomes abaixo são os de @@map no schema.prisma.
-  await prisma.$executeRaw`TRUNCATE TABLE "simulados", "dicas", "video_aulas", "temas", "noticias", "carreiras", "estagios", "usuarios", "participantes" RESTART IDENTITY CASCADE`;
+  // Tema nao tem @@map, entao o nome da tabela no PostgreSQL e "Tema".
+  await prisma.$executeRaw`TRUNCATE TABLE "simulados", "dicas", "video_aulas", "Tema", "noticias", "carreiras", "estagios", "usuarios", "participantes" RESTART IDENTITY CASCADE`;
 
   // ---------------------------------------------------------------
   // PARTICIPANTES (idade agora é Int)
@@ -54,152 +730,31 @@ async function main() {
   // ---------------------------------------------------------------
   // TEMAS (novo model) — vinculam vídeos, dicas e simulados
   // ---------------------------------------------------------------
-  // Cada "descricao" é uma mini-aula: introdução + conceitos-chave.
-  // Os parágrafos são separados por "\n\n" e os itens por "\n".
-  // No front, use `white-space: pre-line` (Tailwind: `whitespace-pre-line`)
-  // no elemento que exibe a descrição para as quebras de linha aparecerem.
-  const temasData = [
-    {
-      slug: 'geografia-agraria',
-      nome: 'Geografia Agrária',
-      descricao: paragrafos(
-        'A Geografia Agrária estuda como o espaço rural é organizado: quem é dono da terra, o que se produz, como se produz e quem trabalha no campo. No Brasil, esse tema é central porque o país é uma potência agrícola, mas também um dos lugares com maior concentração de terras do mundo.',
-        'COMO A CONCENTRAÇÃO DE TERRAS COMEÇOU',
-        '• Sesmarias: no período colonial, a Coroa portuguesa doava enormes lotes de terra a poucas pessoas de confiança, dando origem aos latifúndios.\n• Lei de Terras (1850): determinou que a terra só poderia ser obtida por compra. Como ex-escravizados, imigrantes e pobres não tinham dinheiro, ficaram sem acesso à terra, e a concentração se manteve.',
-        'CONCEITOS-CHAVE',
-        '• Estrutura fundiária: é a forma como as terras estão distribuídas entre os proprietários (quantos imóveis existem e de que tamanho).\n• Latifúndio: grande propriedade rural, muitas vezes com parte da terra pouco aproveitada.\n• Minifúndio: propriedade tão pequena que mal sustenta a família que vive nela.\n• Agricultura familiar: a família é dona do negócio e faz a maior parte do trabalho. Ocupa menos terra, mas produz boa parte dos alimentos do dia a dia, como mandioca, feijão e hortaliças.\n• Agronegócio: cadeia que vai além da lavoura e inclui máquinas, sementes, fertilizantes, indústria, transporte e exportação. É forte em commodities como soja, milho, carne e café.\n• Modernização conservadora: a partir dos anos 1960 e 1970, o campo foi mecanizado e passou a usar mais tecnologia, mas sem mudar a concentração de terras. Isso aumentou a produtividade e, ao mesmo tempo, expulsou trabalhadores do campo (êxodo rural).\n• Fronteira agrícola: é o avanço da agropecuária sobre áreas de vegetação nativa, principalmente no Cerrado (região do Matopiba) e na Amazônia.\n• Reforma agrária: redistribuição de terras improdutivas para famílias sem terra. É uma bandeira de movimentos sociais como o MST.',
-        'POR QUE ISSO IMPORTA',
-        'A forma como a terra é distribuída influencia a desigualdade social, os conflitos no campo, a produção de alimentos e o desmatamento. No ENEM, o tema costuma aparecer ligado à história do Brasil, aos movimentos sociais e às questões ambientais.'
-      ),
-    },
-    {
-      slug: 'questoes-ambientais-biomas',
-      nome: 'Questões Ambientais e Biomas Brasileiros',
-      descricao: paragrafos(
-        'Bioma é um grande conjunto de ecossistemas com clima, vegetação, solo e fauna parecidos. O Brasil tem seis biomas, e cada um enfrenta ameaças diferentes. Entender os biomas é o primeiro passo para entender os problemas ambientais do país.',
-        'OS SEIS BIOMAS BRASILEIROS',
-        '• Amazônia: o maior bioma do país, com floresta densa, clima quente e úmido e a maior biodiversidade do planeta. Principais ameaças: desmatamento, queimadas, garimpo ilegal e grilagem de terras.\n• Cerrado: savana tropical com árvores de troncos tortos e raízes profundas. É chamado de "berço das águas" porque nele nascem rios de várias bacias importantes. É o bioma que mais perde vegetação para a expansão agropecuária.\n• Mata Atlântica: floresta que acompanha o litoral. É onde vive a maior parte dos brasileiros e, por isso, foi o bioma mais devastado: restou uma pequena parte da cobertura original.\n• Caatinga: o único bioma exclusivamente brasileiro, típico do clima semiárido do Nordeste. As plantas têm espinhos, folhas pequenas e caem no período seco para economizar água. A ameaça principal é a desertificação.\n• Pantanal: a maior planície alagável do mundo, com ciclo de cheias e secas que controla a vida da região. Sofre com incêndios e com a ocupação das áreas no entorno.\n• Pampa: campos do sul do Rio Grande do Sul, usados há séculos para criação de gado. Vem perdendo área para lavouras e silvicultura.',
-        'CONCEITOS-CHAVE',
-        '• Efeito estufa: fenômeno natural em que alguns gases retêm calor e mantêm a Terra aquecida. Sem ele, o planeta seria gelado.\n• Aquecimento global: é a intensificação do efeito estufa causada pelo aumento de gases como o CO₂, principalmente pela queima de combustíveis fósseis e pelo desmatamento.\n• Desmatamento: remoção da vegetação nativa. Libera carbono, reduz a biodiversidade e altera o regime de chuvas.\n• Biodiversidade: variedade de espécies, genes e ecossistemas de um lugar.\n• Desenvolvimento sustentável: atender às necessidades de hoje sem comprometer as gerações futuras.\n• Unidades de conservação: áreas protegidas por lei, como parques nacionais e reservas.',
-        'POR QUE ISSO IMPORTA',
-        'Os biomas fornecem água, regulam o clima e sustentam a agricultura. Monitorados por satélite (sistemas como o Prodes, do Inpe), eles mostram como as decisões econômicas e políticas mudam a paisagem do país.'
-      ),
-    },
-    {
-      slug: 'urbanizacao',
-      nome: 'Urbanização e Dinâmicas Urbanas',
-      descricao: paragrafos(
-        'Urbanização é o aumento da proporção da população que vive em cidades em relação à população total. No Brasil, esse processo foi muito rápido: em poucas décadas, o país deixou de ser majoritariamente rural e hoje a grande maioria das pessoas vive em áreas urbanas.',
-        'COMO O BRASIL SE URBANIZOU',
-        '• A industrialização, a partir dos anos 1950, concentrou empregos nas cidades, principalmente no Sudeste.\n• A mecanização do campo e a concentração de terras expulsaram trabalhadores rurais (êxodo rural).\n• As cidades cresceram mais rápido do que a oferta de moradia, transporte e saneamento. O resultado foi a expansão de periferias e favelas.',
-        'CONCEITOS-CHAVE',
-        '• Crescimento urbano x urbanização: crescimento urbano é a cidade aumentar de tamanho ou de população. Urbanização é a proporção de pessoas na cidade aumentar em relação ao campo.\n• Metrópole: grande cidade que concentra serviços, empregos e influência sobre uma vasta região, como São Paulo e Rio de Janeiro.\n• Região metropolitana: conjunto de municípios integrados a uma metrópole por fluxos diários de pessoas, trabalho e serviços.\n• Conurbação: quando as manchas urbanas de cidades vizinhas crescem e se encontram, formando uma área contínua.\n• Rede e hierarquia urbana: as cidades se conectam e têm níveis diferentes de influência, das metrópoles nacionais às cidades locais.\n• Segregação socioespacial: separação dos grupos sociais no espaço da cidade conforme a renda. Bairros ricos têm infraestrutura completa, enquanto periferias e favelas ficam com menos serviços.\n• Ilha de calor: áreas urbanas mais quentes que o entorno, por causa do asfalto, do concreto e da falta de vegetação.\n• Enchentes urbanas: a impermeabilização do solo impede a infiltração da chuva e aumenta o escoamento, o que causa alagamentos.',
-        'POR QUE ISSO IMPORTA',
-        'Mobilidade, moradia, violência, saneamento e desastres como enchentes e deslizamentos são problemas urbanos. Entender a urbanização ajuda a explicar a desigualdade dentro das cidades e o papel do planejamento urbano, como o plano diretor.'
-      ),
-    },
-    {
-      slug: 'globalizacao',
-      nome: 'Globalização e Geografia Econômica',
-      descricao: paragrafos(
-        'Globalização é o processo de integração econômica, cultural e política entre os países, impulsionado pelos avanços nos transportes e nas telecomunicações. Ela aproximou mercados e pessoas, mas seus benefícios não são distribuídos de forma igual.',
-        'O QUE IMPULSIONOU A GLOBALIZAÇÃO',
-        '• Revolução técnico-científico-informacional: internet, satélites, cabos submarinos e computadores permitiram que informações e dinheiro circulassem em segundos.\n• Transportes mais baratos: o uso de contêineres e de grandes navios reduziu o custo de levar mercadorias de um continente a outro.\n• Fim da Guerra Fria (1991): o capitalismo se expandiu para quase todo o mundo.',
-        'CONCEITOS-CHAVE',
-        '• Empresas transnacionais: grandes empresas que atuam em vários países e espalham suas etapas de produção onde é mais vantajoso, com mão de obra barata, incentivos fiscais ou mercado consumidor.\n• Divisão Internacional do Trabalho (DIT): forma como os países se especializam na economia mundial. Historicamente, países ricos exportavam produtos industrializados e países pobres exportavam matérias-primas. Hoje a divisão é mais complexa, mas o Brasil ainda depende muito de commodities.\n• Cadeias globais de valor: um mesmo produto, como um celular, é projetado em um país, tem peças fabricadas em outros e é montado em um terceiro.\n• Fluxos: a globalização se organiza em fluxos de mercadorias, capitais, informações e pessoas.\n• Blocos econômicos: acordos entre países para reduzir barreiras comerciais. Exemplos: Mercosul, União Europeia e USMCA (antigo Nafta).\n• Neoliberalismo: conjunto de ideias que defende menos intervenção do Estado na economia, privatizações e abertura comercial.\n• Desglobalização e protecionismo: reação recente, com países criando tarifas e barreiras para proteger suas indústrias.',
-        'POR QUE ISSO IMPORTA',
-        'A globalização explica por que o preço da soja na China mexe com a economia do Mato Grosso e por que uma crise em outro continente afeta empregos no Brasil. No ENEM, costuma aparecer ligada a desigualdades, tecnologia e trabalho.'
-      ),
-    },
-    {
-      slug: 'demografia-migracoes',
-      nome: 'Demografia e Migrações',
-      descricao: paragrafos(
-        'Demografia é o estudo da população: quantas pessoas existem, como estão distribuídas, como nascem, morrem e se deslocam. Esses dados orientam políticas de saúde, educação, previdência e planejamento das cidades.',
-        'CONCEITOS-CHAVE',
-        '• População absoluta: número total de habitantes. O Brasil está entre os países mais populosos do mundo.\n• Densidade demográfica: habitantes divididos pela área (hab/km²). Um país pode ser populoso e pouco povoado ao mesmo tempo, como o Brasil.\n• Taxa de natalidade e de mortalidade: número de nascimentos e de mortes por mil habitantes em um ano.\n• Crescimento vegetativo: diferença entre nascimentos e mortes.\n• Taxa de fecundidade: média de filhos por mulher. No Brasil, ela caiu para menos de 2, abaixo do nível de reposição da população.\n• Expectativa de vida: quantos anos, em média, uma pessoa deve viver. No Brasil, as mulheres vivem mais que os homens.',
-        'TRANSIÇÃO DEMOGRÁFICA',
-        'É a passagem de um padrão com muitos nascimentos e muitas mortes para outro com poucos nascimentos e poucas mortes. Primeiro cai a mortalidade, graças a vacinas e saneamento, e a população cresce rápido. Depois cai a natalidade, com a urbanização, a entrada das mulheres no mercado de trabalho e os métodos contraceptivos, e o crescimento desacelera. O Brasil está em fase avançada desse processo: a população cresce cada vez menos e está envelhecendo.',
-        'PIRÂMIDE ETÁRIA',
-        'Gráfico que mostra a população por idade e sexo. Base larga indica muitos jovens e alta natalidade, típica de países em desenvolvimento. Topo largo indica muitos idosos e população envelhecida. A pirâmide brasileira está ficando com a base mais estreita e o topo mais largo.',
-        'MIGRAÇÕES',
-        '• Imigração: entrada de pessoas em um país. Emigração: saída de pessoas do país de origem.\n• Êxodo rural: migração do campo para a cidade.\n• Migração pendular: deslocamento diário entre casa e trabalho em cidades diferentes.\n• Refugiados: pessoas que cruzam fronteiras fugindo de guerras, perseguições ou violações de direitos. Deslocados internos fogem pelos mesmos motivos, mas permanecem no próprio país.\n• Fatores de repulsão e de atração: o que expulsa (pobreza, conflitos, desastres) e o que atrai (empregos, segurança, família).'
-      ),
-    },
-    {
-      slug: 'cartografia',
-      nome: 'Cartografia',
-      descricao: paragrafos(
-        'Cartografia é a ciência de representar a superfície da Terra em mapas. Como a Terra é quase esférica e o mapa é plano, todo mapa tem alguma distorção. Saber ler mapas é uma das habilidades mais cobradas em Geografia.',
-        'ELEMENTOS DE UM MAPA',
-        'Um mapa completo tem título, legenda (o significado dos símbolos e cores), escala, orientação (rosa dos ventos ou seta do norte) e fonte dos dados.',
-        'ESCALA',
-        '• Escala é a relação entre o tamanho no mapa e o tamanho real.\n• Escala numérica: 1:100.000 significa que 1 cm no mapa vale 100.000 cm na realidade, ou seja, 1 km.\n• Escala gráfica: uma régua desenhada no mapa que mostra a distância real de cada segmento.\n• Escala grande x pequena: quanto MENOR o denominador, MAIOR a escala e MAIS detalhes. Uma planta de bairro (1:5.000) tem escala grande, e um mapa-múndi (1:50.000.000) tem escala pequena.\n• Dica de cálculo: distância real = distância no mapa × denominador. Depois converta as unidades (100.000 cm = 1 km).',
-        'COORDENADAS GEOGRÁFICAS',
-        '• Paralelos são linhas horizontais. O principal é a Linha do Equador (0°), que divide a Terra em hemisférios Norte e Sul.\n• Meridianos são linhas verticais. O principal é o Meridiano de Greenwich (0°), que divide a Terra em hemisférios Leste e Oeste.\n• Latitude: distância em graus até o Equador, de 0° a 90° Norte ou Sul.\n• Longitude: distância em graus até Greenwich, de 0° a 180° Leste ou Oeste.',
-        'FUSOS HORÁRIOS',
-        'A Terra gira 360° em 24 horas, então cada fuso equivale a 15° de longitude. Indo para leste, as horas aumentam; indo para oeste, diminuem. O Brasil tem quatro fusos horários, e o horário oficial de Brasília fica 3 horas atrás de Greenwich (UTC−3).',
-        'PROJEÇÕES CARTOGRÁFICAS',
-        '• Projeção de Mercator: preserva as formas e os ângulos, por isso é ótima para navegação, mas aumenta muito as áreas perto dos polos. A Groenlândia parece do tamanho da África, que na verdade é cerca de 14 vezes maior.\n• Projeção de Peters: preserva o tamanho real das áreas, mas distorce as formas. Foi usada como crítica à visão eurocêntrica do mapa de Mercator.\n• Projeção azimutal ou polar: vista a partir de um ponto, muito usada em mapas dos polos e no símbolo da ONU.'
-      ),
-    },
-    {
-      slug: 'clima',
-      nome: 'Clima, Tempo e Massas de Ar',
-      descricao: paragrafos(
-        'Climatologia é o estudo do comportamento da atmosfera. O primeiro passo é não confundir tempo com clima: tempo é o estado da atmosfera agora ("hoje está chovendo"); clima é o padrão médio observado ao longo de pelo menos 30 anos ("o Nordeste tem verões chuvosos").',
-        'ELEMENTOS DO CLIMA',
-        'São o que medimos: temperatura, umidade, pressão atmosférica, chuvas (precipitação) e ventos.',
-        'FATORES DO CLIMA',
-        'São o que explica o clima de cada lugar:\n• Latitude: quanto mais perto do Equador, mais calor, porque os raios solares chegam mais diretos.\n• Altitude: quanto mais alto, mais frio, porque o ar é mais rarefeito e retém menos calor.\n• Maritimidade e continentalidade: perto do mar as temperaturas variam menos e há mais umidade; no interior a amplitude térmica é maior.\n• Massas de ar, correntes marítimas, relevo e vegetação também influenciam.',
-        'MASSAS DE AR QUE ATUAM NO BRASIL',
-        'Massa de ar é um grande volume de ar com temperatura e umidade parecidas, que assume as características do lugar onde se forma.\n• Equatorial continental (mEc): quente e úmida, forma-se na Amazônia e leva chuvas ao interior do país no verão.\n• Equatorial atlântica (mEa): quente e úmida, atua no litoral norte e nordeste.\n• Tropical atlântica (mTa): quente e úmida, forma-se no oceano e traz chuvas ao litoral leste.\n• Tropical continental (mTc): quente e seca, forma-se no Chaco e causa tempo seco no Centro-Oeste.\n• Polar atlântica (mPa): fria e úmida, vem do sul no inverno. Causa as frentes frias, as geadas no Sul e até a friagem na Amazônia.',
-        'CLIMAS DO BRASIL',
-        '• Equatorial: quente e chuvoso o ano todo (Amazônia).\n• Tropical: verão chuvoso e inverno seco (Brasil central).\n• Tropical de altitude: temperaturas mais amenas (serras do Sudeste).\n• Semiárido: pouca chuva e mal distribuída (sertão nordestino).\n• Subtropical: estações bem definidas e invernos frios (Sul).',
-        'EL NIÑO E LA NIÑA',
-        'El Niño é o aquecimento anormal das águas do Oceano Pacífico perto do Equador. No Brasil, costuma trazer mais chuva ao Sul e seca ao Norte e ao Nordeste. La Niña é o resfriamento dessas águas e tende a provocar o efeito oposto.'
-      ),
-    },
-    {
-      slug: 'relevo',
-      nome: 'Relevo e Agentes Modeladores',
-      descricao: paragrafos(
-        'Relevo são as formas da superfície terrestre: montanhas, planaltos, planícies e depressões. Ele é resultado de uma "disputa" permanente entre forças que vêm de dentro da Terra, criando e elevando o terreno, e forças de fora, desgastando e esculpindo o terreno.',
-        'ESTRUTURA DA TERRA',
-        'A Terra tem crosta, manto e núcleo. A crosta é dividida em placas tectônicas, que flutuam sobre o manto e se movem alguns centímetros por ano. Nos limites entre as placas acontecem terremotos, vulcões e a formação de cordilheiras.',
-        'AGENTES INTERNOS (ENDÓGENOS): CONSTROEM O RELEVO',
-        '• Tectonismo: movimento das placas. Quando elas se chocam, formam dobramentos (montanhas como os Andes e o Himalaia). Quando se separam ou deslizam, formam falhas.\n• Vulcanismo: saída de magma do interior da Terra, que forma vulcões e novas rochas.\n• Abalos sísmicos (terremotos): liberação repentina de energia acumulada no encontro entre placas.',
-        'AGENTES EXTERNOS (EXÓGENOS): ESCULPEM O RELEVO',
-        '• Intemperismo: decomposição ou desagregação da rocha no próprio lugar. Pode ser físico (variação de temperatura que racha a rocha), químico (água reagindo com os minerais) ou biológico (raízes e seres vivos).\n• Erosão: remoção e transporte do material desgastado pela água da chuva e dos rios, pelo vento, pelo gelo ou pela gravidade.\n• Sedimentação: depósito desse material em áreas mais baixas, formando planícies.\n• Ação humana: desmatamento, mineração e construções também aceleram a erosão.',
-        'FORMAS DE RELEVO',
-        '• Planalto: terreno mais elevado, onde predomina a erosão.\n• Planície: terreno plano e baixo, onde predomina a sedimentação.\n• Depressão: área mais baixa que o entorno.\n• Montanha: elevação de grande altitude, geralmente formada por dobramentos.',
-        'E O BRASIL?',
-        'O Brasil fica no meio da Placa Sul-Americana, longe das bordas. Por isso não tem dobramentos modernos nem vulcões ativos, e os terremotos são raros e fracos. O relevo brasileiro é antigo e muito desgastado pela erosão, com altitudes modestas e predomínio de planaltos, planícies e depressões.'
-      ),
-    },
-    {
-      slug: 'geopolitica',
-      nome: 'Geopolítica e Organização Mundial',
-      descricao: paragrafos(
-        'Geopolítica estuda as relações de poder entre países e outros atores no espaço geográfico: quem controla territórios, recursos e rotas, e como alianças, guerras e acordos mudam o mapa do mundo.',
-        'ORDENS MUNDIAIS',
-        '• Ordem bipolar (Guerra Fria, 1947-1991): o mundo dividido entre EUA (capitalismo) e URSS (socialismo). Não houve guerra direta entre as duas superpotências, mas sim corrida armamentista, corrida espacial e conflitos indiretos, como as guerras da Coreia e do Vietnã.\n• Nova Ordem Mundial: com o fim da URSS em 1991, os EUA ficaram como única superpotência militar, o que muitos chamam de unipolaridade.\n• Ordem multipolar: hoje o poder econômico e político está mais distribuído entre EUA, China, União Europeia, Rússia e potências emergentes, como Índia e Brasil.',
-        'CONCEITOS-CHAVE',
-        '• Soberania: autoridade de um Estado sobre seu território e sua população.\n• Território: espaço controlado por um poder, delimitado por fronteiras.\n• Hegemonia: liderança de um país sobre outros, pela força militar, econômica ou cultural.\n• Soft power: capacidade de influenciar pela cultura, pela diplomacia e pela imagem, sem usar a força.\n• Conflitos territoriais: disputas por áreas, fronteiras e recursos, como água, petróleo e minérios, muitas vezes ligadas a questões étnicas e religiosas.\n• Norte e Sul Global: divisão entre países desenvolvidos e países em desenvolvimento, que não segue exatamente a linha do Equador.',
-        'ORGANIZAÇÕES INTERNACIONAIS',
-        '• ONU: criada em 1945, após a Segunda Guerra, para promover a paz e a cooperação. O Conselho de Segurança tem cinco membros permanentes com poder de veto (EUA, Rússia, China, Reino Unido e França), e muitos países, como o Brasil, defendem sua reforma.\n• OTAN: aliança militar liderada pelos EUA e por países europeus.\n• OMC: organização que regula o comércio internacional.\n• BRICS: grupo de economias emergentes, criado por Brasil, Rússia, Índia e China, depois ampliado com a África do Sul e outros países, que defende mais espaço para o Sul Global nas decisões mundiais.\n• Blocos econômicos: Mercosul e União Europeia são exemplos de integração regional.',
-        'POR QUE ISSO IMPORTA',
-        'Guerras, sanções, acordos comerciais e disputas por recursos afetam preços, empregos, migrações e o meio ambiente no mundo todo, inclusive no Brasil.'
-      ),
-    },
-  ];
-
+  // O conteúdo de cada matéria está na constante temasConteudo, no topo do arquivo.
+  // Secao, Conceito e Fonte são apagados junto com "temas" pelo TRUNCATE ... CASCADE.
+  const temasData = temasConteudo;
   const temas = {};
   for (const t of temasData) {
-    temas[t.slug] = await prisma.tema.create({ data: t });
+    const { secoes, conceitos, fontes, ...campos } = t;
+
+    validar(campos.resumo.length <= 255, `resumo do tema "${t.slug}" tem ${campos.resumo.length} caracteres (máx. 255)`);
+    validar(!campos.creditoImagem || campos.creditoImagem.length <= 255, `creditoImagem do tema "${t.slug}" passa de 255 caracteres`);
+    validar(!campos.urlImagem || campos.urlImagem.length <= 500, `urlImagem do tema "${t.slug}" passa de 500 caracteres`);
+    validar(fontes.every((f) => f.url.length <= 500 && /^https:\/\//.test(f.url)), `fonte inválida no tema "${t.slug}"`);
+    validar(new Set(secoes.map((s) => s.ordem)).size === secoes.length, `ordens repetidas nas seções do tema "${t.slug}"`);
+
+    temas[t.slug] = await prisma.tema.create({
+      data: {
+        ...campos,
+        tempoLeitura: calcularTempoLeitura(t),
+        secoes: { create: secoes },
+        conceitos: { create: conceitos },
+        fontes: { create: fontes },
+      },
+    });
   }
   const tid = (slug) => {
-    validar(temas[slug], `tema "${slug}" não existe em temasData`);
+    validar(temas[slug], `tema "${slug}" não existe em temasConteudo`);
     return temas[slug].id;
   };
 

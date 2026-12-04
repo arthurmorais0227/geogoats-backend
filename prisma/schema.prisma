@@ -7,6 +7,12 @@ generator client {
   provider = "prisma-client-js"
 }
 
+enum Area {
+  FISICA
+  HUMANA
+  CARTOGRAFIA
+}
+
 model Usuario {
   id       Int      @id @default(autoincrement())
   nome     String   @db.VarChar(100)
@@ -23,23 +29,26 @@ model Tema {
   nome          String
   slug          String   @unique
   codigoApi     String?
-  descricao     String   @db.Text      
+  descricao     String   @db.Text
   area          Area     @default(HUMANA)
-  resumo        String   @db.VarChar(255) 
+  resumo        String   @db.VarChar(255)
   introducao    String   @db.Text
   urlImagem     String?  @db.VarChar(500)
-  creditoImagem String?  @db.VarChar(255)  
-  tempoLeitura  Int      @default(5)      
-  curiosidade   String?  @db.Text          
-  pontosResumo  String[]                   
+  creditoImagem String?  @db.VarChar(255)
+  tempoLeitura  Int      @default(5)
+  curiosidade   String?  @db.Text
+  pontosResumo  String[]
   palavrasChave String[]
 
-  secoes        Secao[]
-  conceitos     Conceito[]
-  fontes        Fonte[]
+  secoes    Secao[]
+  conceitos Conceito[]
+  fontes    Fonte[]
+  dicas     Dica[]
+  simulados Simulado[]
+  videos    VideoAula[]
 
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Secao {
@@ -47,7 +56,7 @@ model Secao {
   ordem         Int
   titulo        String
   conteudo      String  @db.Text
-  saibaMais     String? @db.Text          // quadro de destaque
+  saibaMais     String? @db.Text // quadro de destaque
   urlImagem     String? @db.VarChar(500)
   legendaImagem String?
   temaId        Int
@@ -81,6 +90,7 @@ model Noticia {
 
   @@map("noticias")
 }
+
 model Carreira {
   id                 Int      @id @default(autoincrement())
   nome               String   @db.VarChar(150)

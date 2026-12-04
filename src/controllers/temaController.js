@@ -63,6 +63,25 @@ export const buscarPorId = async (req, res) => {
     }
 };
 
+export const buscarPorSlug = async (req, res) => {
+    try {
+        const slug = String(req.params.slug ?? '').trim();
+        if (!/^[a-z0-9-]+$/.test(slug)) {
+            return res.status(400).json({ error: 'O slug enviado não é válido.' });
+        }
+
+        const tema = await TemaModel.buscarPorSlug(slug);
+        if (!tema) {
+            return res.status(404).json({ error: 'Tema não encontrado.' });
+        }
+
+        return res.status(200).json({ data: tema });
+    } catch (error) {
+        console.error('Erro ao buscar tema pelo slug:', error);
+        return res.status(500).json({ error: 'Erro ao buscar registro.' });
+    }
+};
+
 export const atualizar = async (req, res) => {
     try {
         const id = Number(req.params.id);
