@@ -1,7 +1,7 @@
 // Valida os dados de uma notícia.
 // Devolve { erro } com a mensagem para o usuário, ou { dados } já limpos.
 // parcial = true no PUT: só valida os campos que vieram.
-const LIMITES = { titulo: 200, resumo: 255, urlImagem: 500 };
+const LIMITES = { titulo: 200, resumo: 255, urlImagem: 500, fonte: 500 };
 
 const NOMES = {
     titulo: 'Título',
@@ -9,6 +9,7 @@ const NOMES = {
     conteudo: 'Conteúdo',
     urlImagem: 'URL da imagem',
     dataPublicacao: 'Data de publicação',
+    fonte: 'Fonte',
 };
 
 export function validarNoticia(body, { parcial = false } = {}) {
@@ -48,6 +49,23 @@ export function validarNoticia(body, { parcial = false } = {}) {
         if (url.protocol !== 'http:' && url.protocol !== 'https:') {
             return { erro: 'A URL da imagem deve começar com http:// ou https://.' };
         }
+    }
+
+    // fonte é opcional: texto livre (nome ou URL). Vazio ou null = sem fonte.
+    if (body.fonte !== undefined) {
+        if (body.fonte !== null && typeof body.fonte !== 'string') {
+            return { erro: `O campo "${NOMES.fonte}" deve ser um texto.` };
+        }
+
+        const fonte = body.fonte?.trim() ?? '';
+
+        if (fonte.length > LIMITES.fonte) {
+            return {
+                erro: `O campo "${NOMES.fonte}" pode ter no máximo ${LIMITES.fonte} caracteres.`,
+            };
+        }
+
+        dados.fonte = fonte || null;
     }
 
     if (body.dataPublicacao !== undefined || !parcial) {

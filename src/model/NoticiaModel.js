@@ -1,12 +1,13 @@
 import prisma from '../lib/services/prismaClient.js';
 
 export default class NoticiaModel {
-    constructor({ id = null, titulo, resumo, conteudo, urlImagem, dataPublicacao } = {}) {
+    constructor({ id = null, titulo, resumo, conteudo, urlImagem, fonte = null, dataPublicacao } = {}) {
         this.id = id;
         this.titulo = titulo;
         this.resumo = resumo;
         this.conteudo = conteudo;
         this.urlImagem = urlImagem;
+        this.fonte = fonte;
         this.dataPublicacao = dataPublicacao;
     }
 
@@ -17,6 +18,7 @@ export default class NoticiaModel {
                 resumo: this.resumo,
                 conteudo: this.conteudo,
                 urlImagem: this.urlImagem,
+                fonte: this.fonte,
                 dataPublicacao: this.dataPublicacao,
             },
         });
@@ -30,6 +32,7 @@ export default class NoticiaModel {
                 resumo: this.resumo,
                 conteudo: this.conteudo,
                 urlImagem: this.urlImagem,
+                fonte: this.fonte,
                 dataPublicacao: this.dataPublicacao,
             },
         });
