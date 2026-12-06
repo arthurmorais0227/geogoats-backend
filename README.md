@@ -217,8 +217,8 @@ Cada recurso oferece `GET /`, `GET /:id`, `POST /`, `PUT /:id` e `DELETE /:id`.
 
 Quando disponíveis:
 
-1. **Front-end (Vercel):** acesso público ao portal.
-2. **Back-end (Render):** endpoints da API REST — recomendamos o uso do **Postman** para explorar os recursos.
+1. **[Front-end (Vercel)](https://geogoats-frontend.vercel.app/):** acesso público ao portal.
+2. **[Back-end (Render)](https://geogoats-backend.onrender.com):** endpoints da API REST — recomendamos o uso do [**Postman**](https://documenter.getpostman.com/view/49579577/2sBYPwWrJB) para explorar os recursos.
 
 ---
 
