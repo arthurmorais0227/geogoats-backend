@@ -46,9 +46,9 @@ Alunos do Ensino Médio (especialmente da rede SESI/SENAI), professores de Geogr
 
 ### Deploy
 
-- **Front-end:** Vercel _(pendente)_
-- **Back-end:** Render _(pendente)_
-- **Banco de Dados:** Neon / Supabase _(pendente)_
+- **Front-end:** Vercel
+- **Back-end:** Render
+- **Banco de Dados:** Neon / Supabase
 
 ---
 
